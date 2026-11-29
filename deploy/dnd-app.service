@@ -1,0 +1,31 @@
+# /etc/systemd/system/dnd-app.service
+[Unit]
+Description=D&D 2024 Game World (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=dndapp
+Group=dndapp
+WorkingDirectory=/opt/dnd-app
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+
+# Restrictions – the process may not change anything except the data/ and backups/ folders
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/dnd-app/data /opt/dnd-app/backups
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

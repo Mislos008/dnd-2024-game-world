@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1a1208">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Game World">
+<title>Game World · D&amp;D 2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4"></head>
+<body>
+<div class="topbar">
+  <span class="brand">⚔ Game World</span>
+  <span class="row"><span id="who"></span>
+    <button class="btn small" onclick="showPassword()">Change password</button>
+    <button class="btn small" onclick="API.logout()">Log out</button></span>
+</div>
+<div class="wrap">
+  <div class="grid2">
+    <!-- CHARACTERS -->
+    <div class="card">
+      <h2>🧙 My characters</h2>
+      <div id="chars" class="muted">Loading…</div>
+      <form id="newChar" class="row" style="margin-top:.8rem;">
+        <input id="ncName" class="grow" placeholder="New character name" maxlength="60" required>
+        <select id="ncCamp" style="width:auto;"><option value="">no campaign</option></select>
+        <button class="btn primary">+ New character</button>
+      </form>
+      <details style="margin-top:.8rem;"><summary class="muted" style="cursor:pointer;">Import a character from a file (export from the old sheet)</summary>
+        <div class="row" style="margin-top:.5rem;"><input type="file" id="impFile" accept=".json" class="grow"><button class="btn" onclick="importChar()">⬆ Import</button></div></details>
+    </div>
+    <!-- CAMPAIGNS -->
+    <div class="card">
+      <h2>🏰 Campaigns</h2>
+      <div id="camps" class="muted">Loading…</div>
+    </div>
+  </div>
+  <div id="dmArea"></div>
+  <div id="adminArea"></div>
+</div>
+
+<script src="/api.js?v=2"></script>
+<script>
+let ME = null;
+const $ = id => document.getElementById(id);
+
+// ── Forced password change (default admin/admin account, password reset by an admin) ──
+function forcePasswordChange(){
+  const isDefault = ME.user.username === 'admin';
+  document.body.insertAdjacentHTML('beforeend', `<div id="pwGate" style="position:fixed;inset:0;z-index:2000;background:rgba(20,14,6,.88);display:flex;align-items:center;justify-content:center;padding:16px;">
+    <form class="card" id="pwGateForm" style="max-width:420px;width:100%;">
+      <h2>🔐 Set a new password</h2>
+      <p class="muted">${isDefault ? 'You are logged in with the default account <strong>admin / admin</strong>. Choose your own password before using the app.' : 'Your password was reset by an administrator. Choose a new password to continue.'}</p>
+      <label>Current password<input type="password" id="pgOld" autocomplete="current-password" required ${isDefault ? 'value="admin"' : ''}></label>
+      <label>New password <span class="muted">(at least 10 characters, letters and digits)</span><input type="password" id="pgNew" autocomplete="new-password" required minlength="10"></label>
+      <label>New password again<input type="password" id="pgNew2" autocomplete="new-password" required minlength="10"></label>
+      <p id="pgErr" style="color:#b3261e;min-height:1.2em;"></p>
+      <div style="display:flex;gap:8px;justify-content:space-between;"><button class="btn" type="submit">Save password</button><button class="btn small" type="button" id="pgLogout">Log out</button></div>
+    </form></div>`);
+  $('pgLogout').onclick = () => API.logout();
+  $('pwGateForm').onsubmit = async e => {
+    e.preventDefault();
+    const n = $('pgNew').value;
+    if(n !== $('pgNew2').value){ $('pgErr').textContent = 'The new passwords do not match.'; return; }
+    try { await API.post('/api/auth/password', { oldPassword: $('pgOld').value, newPassword: n }); location.reload(); }
+    catch(x){ $('pgErr').textContent = x.message; }
+  };
+  setTimeout(() => $('pgNew').focus(), 50);
+}
+async function init(){
+  ME = await API.me();
+  if(ME.user.mustChangePassword) return forcePasswordChange();
+  $('who').innerHTML = `${esc(ME.user.displayName)} ${ME.user.role === 'admin' ? '<span class="tag admin">ADMIN</span>' : ''}`;
+  $('ncCamp').innerHTML = '<option value="">no campaign</option>' + ME.campaigns.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  await Promise.all([loadChars(), loadCamps()]);
+  // rulebooks (PDF) – the server returns only books the user may see (SRD for everyone, paid ones for DMs)
+  fetch('/books').then(r => r.ok ? r.json() : []).then(list => {
+    if(!list.length || document.getElementById('bookBtn')) return;
+    $('who').parentElement.insertAdjacentHTML('afterbegin', `<a class="btn small" id="bookBtn" href="/app/book.html" target="_blank" rel="noopener">📖 Rulebook</a>`);
+  }).catch(() => {});
+  if(ME.user.role === 'admin') loadAdmin();
+}
+
+// ── Characters ───────────────────────────────────────────────────
+async function loadChars(){
+  const list = await API.get('/api/characters');
+  $('chars').innerHTML = list.length ? `<table><tr><th>Character</th><th>Campaign</th><th>Updated</th><th></th></tr>${list.map(c => `
+    <tr><td><a href="/app/sheet.html?char=${c.id}"><strong>${esc(c.name)}</strong></a><div class="muted">${esc(c.summary)}</div></td>
+      <td><select style="width:auto;padding:.2rem .4rem;font-size:.85rem;" onchange="setCharCamp(${c.id}, this.value)">
+        <option value="" ${!c.campaignId ? 'selected' : ''}>— no campaign —</option>
+        ${(ME.campaigns || []).map(cp => `<option value="${cp.id}" ${c.campaignId === cp.id ? 'selected' : ''}>${esc(cp.name)}</option>`).join('')}
+      </select></td><td class="muted">${fmtDate(c.updatedAt)}</td>
+      <td style="white-space:nowrap;"><a class="btn small" href="/app/sheet.html?char=${c.id}">Open</a>
+        <button class="btn small" onclick="renameChar(${c.id}, ${esc(JSON.stringify(c.name))})">✎</button>
+        <button class="btn small danger" onclick="delChar(${c.id}, ${esc(JSON.stringify(c.name))})">✕</button></td></tr>`).join('')}</table>`
+    : '<p class="muted">You have no characters yet.</p>';
+}
+async function setCharCamp(id, cid){
+  try { await API.patch(`/api/characters/${id}`, { campaignId: cid ? Number(cid) : null }); loadChars(); }
+  catch(x){ alert(x.message); loadChars(); }
+}
+$('newChar').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { const r = await API.post('/api/characters', { name: $('ncName').value, campaignId: $('ncCamp').value || null, data: {} }); location.href = `/app/sheet.html?char=${r.id}&new=1`; }
+  catch(x){ alert(x.message); }
+});
+async function renameChar(id, name){ const n = prompt('New character name:', name); if(!n) return; try { await API.patch(`/api/characters/${id}`, { name: n }); loadChars(); } catch(x){ alert(x.message); } }
+async function delChar(id, name){ if(!confirm(`Really delete character ${name}? This cannot be undone.`)) return; try { await API.del(`/api/characters/${id}`); loadChars(); } catch(x){ alert(x.message); } }
+async function importChar(){
+  const f = $('impFile').files[0]; if(!f) return alert('Choose a file.');
+  if(f.size > 1_800_000) return alert('The file is too large.');
+  try {
+    const data = JSON.parse(await f.text());
+    if(!data || typeof data !== 'object' || !('fields' in data || 'version' in data)) throw new Error('This is not a character export from the sheet.');
+    const name = (data.fields && data.fields.charName) || f.name.replace(/\.json$/i, '');
+    const r = await API.post('/api/characters', { name: String(name).slice(0, 60), campaignId: $('ncCamp').value || null, data });
+    location.href = `/app/sheet.html?char=${r.id}`;
+  } catch(x){ alert('Import failed: ' + x.message); }
+}
+
+// ── Campaigns ──────────────────────────────────────────────────
+async function loadCamps(){
+  const list = await API.get('/api/campaigns');
+  $('camps').innerHTML = list.length ? list.map(c => `
+    <div style="border-bottom:1px solid var(--borderl);padding:.5rem 0;">
+      <div class="row"><strong class="grow">${esc(c.name)}</strong><span class="tag ${c.role === 'dm' ? 'dm' : ''}">${c.role === 'dm' ? 'DM' : 'player'}</span></div>
+      ${c.description ? `<div class="muted">${esc(c.description)}</div>` : ''}
+      ${c.role === 'dm' ? `<div class="row" style="margin-top:.4rem;">
+        <a class="btn small primary" href="/app/sheet.html?campaign=${c.id}&dm=1">🎲 DM table</a>
+        <a class="btn small" href="/app/editor.html?campaign=${c.id}">📚 Campaign content</a>
+        <button class="btn small" onclick="dmPanel(${c.id})">👥 Players &amp; invites</button></div>` : ''}
+    </div>`).join('') : '<p class="muted">You are not in any campaign. Ask a DM to add you.</p>';
+}
+async function dmPanel(cid){
+  const [c, chars] = await Promise.all([API.get(`/api/campaigns/${cid}`), API.get(`/api/campaigns/${cid}/characters`)]);
+  $('dmArea').innerHTML = `<div class="card"><h2>👥 ${esc(c.name)} – players and characters <button class="btn small" onclick="$('dmArea').innerHTML=''">✕</button></h2>
+    <div class="grid2"><div>
+      <table><tr><th>Member</th><th>Role</th><th></th></tr>${c.members.map(m => `<tr><td>${esc(m.displayName)} <span class="muted">(${esc(m.username)})</span></td>
+        <td><span class="tag ${m.role === 'dm' ? 'dm' : ''}">${m.role}</span></td>
+        <td>${m.role !== 'dm' ? `<button class="btn small danger" onclick="removeMember(${cid}, ${m.id})">Remove</button>` : ''}</td></tr>`).join('')}</table>
+      <form class="row" style="margin-top:.6rem;" onsubmit="addMember(event, ${cid})"><input id="amU" class="grow" placeholder="username" pattern="[A-Za-z0-9._-]{3,32}" required><button class="btn">+ Add</button></form>
+      <div class="row" style="margin-top:.6rem;"><button class="btn" onclick="newInvite(${cid})">🎟 New campaign invite</button><span id="invOut"></span></div>
+      <div id="campInv" style="margin-top:.5rem;"></div>
+    </div><div>
+      <table><tr><th>Character</th><th>Player</th><th></th></tr>${chars.map(ch => `<tr><td><strong>${esc(ch.name)}</strong><div class="muted">${esc(ch.summary)}</div></td><td>${esc(ch.ownerName)}</td>
+        <td><a class="btn small" href="/app/sheet.html?char=${ch.id}">Open</a></td></tr>`).join('') || '<tr><td colspan="3" class="muted">No characters.</td></tr>'}</table>
+    </div></div></div>`;
+  loadCampInvites(cid);
+  $('dmArea').scrollIntoView({ behavior: 'smooth' });
+}
+async function addMember(e, cid){ e.preventDefault(); try { await API.post(`/api/campaigns/${cid}/members`, { username: $('amU').value.trim() }); dmPanel(cid); } catch(x){ alert(x.message); } }
+async function removeMember(cid, uid){ if(!confirm('Remove the player from the campaign?')) return; await API.del(`/api/campaigns/${cid}/members/${uid}`); dmPanel(cid); }
+async function newInvite(cid){ const r = await API.post(`/api/campaigns/${cid}/invites`); $('invOut').innerHTML = `<code class="big">${esc(r.code)}</code> <span class="muted">valid for 7 days · link: ${esc(location.origin)}/register.html?code=${esc(r.code)}</span>`; loadCampInvites(cid); }
+async function loadCampInvites(cid){
+  const box = $('campInv'); if(!box) return;
+  try {
+    const list = await API.get(`/api/campaigns/${cid}/invites`);
+    box.innerHTML = list.length ? `<div class="muted" style="margin-bottom:.2rem;">Active invites (unused):</div><table>${list.map(i => `<tr><td><code>${esc(i.code)}</code></td><td class="muted">valid until ${fmtDate(i.expiresAt)}</td>
+      <td style="text-align:right;"><button class="btn small danger" onclick="delCampInvite(${cid}, '${esc(i.code)}')">✕ Cancel</button></td></tr>`).join('')}</table>` : '';
+  } catch(x){ box.innerHTML = ''; }
+}
+async function delCampInvite(cid, code){
+  if(!confirm(`Cancel invite ${code}? Whoever received it will no longer be able to register with it.`)) return;
+  try { await API.del(`/api/campaigns/${cid}/invites/${encodeURIComponent(code)}`); const o = $('invOut'); if(o && o.textContent.includes(code)) o.innerHTML = ''; loadCampInvites(cid); }
+  catch(x){ alert(x.message); }
+}
+
+// ── Admin ───────────────────────────────────────────────────────
+async function loadAdmin(){
+  const [users, invites, allCamps] = await Promise.all([API.get('/api/admin/users'), API.get('/api/admin/invites'), API.get('/api/campaigns?all=1')]);
+  $('adminArea').innerHTML = `<div class="card"><h2>🛡 Administration</h2><div class="grid2">
+    <div><h3 class="cinzel" style="font-size:.9rem;">Users</h3>
+      <table><tr><th>Name</th><th>Role</th><th>Last visit</th><th></th></tr>${users.map(u => `<tr${u.disabled ? ' style="opacity:.5"' : ''}>
+        <td>${esc(u.displayName)} <span class="muted">(${esc(u.username)})</span></td><td><span class="tag ${u.role === 'admin' ? 'admin' : ''}">${u.role}</span></td>
+        <td class="muted">${fmtDate(u.lastLogin)}</td>
+        <td style="white-space:nowrap;"><button class="btn small" onclick="userAct(${u.id}, {disabled: ${!u.disabled}})">${u.disabled ? 'Unblock' : 'Block'}</button>
+          <button class="btn small" onclick="userAct(${u.id}, {resetPassword: true})">New password</button></td></tr>`).join('')}</table>
+      <div class="row" style="margin-top:.6rem;"><button class="btn" onclick="adminInvite()">🎟 Invite (no campaign)</button><span id="aInv"></span></div>
+      <details id="invDetails" style="margin-top:.6rem;" ${invOpen ? 'open' : ''}><summary class="muted" style="cursor:pointer;">Recent invites</summary><table>${invites.slice(0, 15).map(i => `<tr><td><code>${esc(i.code)}</code></td><td class="muted">${i.usedBy ? 'used by ' + esc(i.usedBy) : (i.expiresAt < Date.now() ? 'expired ' : 'valid until ') + fmtDate(i.expiresAt)}</td><td style="text-align:right;">${i.usedBy ? '' : `<button class="btn small danger" onclick="adminDelInvite('${esc(i.code)}')">✕ Cancel</button>`}</td></tr>`).join('') || '<tr><td class="muted">No invites.</td></tr>'}</table></details>
+    </div>
+    <div><h3 class="cinzel" style="font-size:.9rem;">Campaigns</h3>
+      <table>${allCamps.map(c => `<tr><td>${esc(c.name)}</td><td><a class="btn small" href="/app/editor.html?campaign=${c.id}">Content</a> <button class="btn small" onclick="dmPanel(${c.id})">Members</button></td></tr>`).join('')}</table>
+      <form onsubmit="createCamp(event)" style="margin-top:.6rem;">
+        <label>New campaign</label><input id="cName" placeholder="Name" required maxlength="80">
+        <input id="cDm" placeholder="DM (username, empty = me)" style="margin-top:.4rem;" pattern="[A-Za-z0-9._-]{3,32}">
+        <button class="btn primary" style="margin-top:.4rem;">+ Create campaign</button></form>
+      <div class="row" style="margin-top:.8rem;"><a class="btn" href="/app/editor.html">📚 Base content (SRD)</a><button class="btn" onclick="showAudit()">📜 Change log</button></div>
+      <div id="auditOut"></div>
+    </div></div></div>`;
+}
+async function userAct(id, body){ try { const r = await API.patch(`/api/admin/users/${id}`, body); if(r.tempPassword) prompt('Temporary password (give it to the user and have them change it right away):', r.tempPassword); loadAdmin(); } catch(x){ alert(x.message); } }
+let invOpen = false;
+async function adminDelInvite(code){
+  if(!confirm(`Cancel invite ${code}? Whoever received it will no longer be able to register with it.`)) return;
+  try { await API.del(`/api/admin/invites/${encodeURIComponent(code)}`); invOpen = true; await loadAdmin(); }
+  catch(x){ alert(x.message); }
+}
+async function adminInvite(){ const r = await API.post('/api/admin/invites', {}); $('aInv').innerHTML = `<code class="big">${esc(r.code)}</code>`; }
+async function createCamp(e){ e.preventDefault(); try { await API.post('/api/campaigns', { name: $('cName').value, dmUsername: $('cDm').value.trim() || undefined }); ME = await API.me(); init(); } catch(x){ alert(x.message); } }
+async function showAudit(){ const a = await API.get('/api/admin/audit'); $('auditOut').innerHTML = `<div style="max-height:260px;overflow:auto;margin-top:.5rem;"><table>${a.map(r => `<tr><td class="muted">${fmtDate(r.at)}</td><td>${esc(r.username || '?')}</td><td>${esc(r.action)}</td><td class="muted">${esc(r.target || '')} ${esc(r.detail || '')}</td></tr>`).join('')}</table></div>`; }
+function showPassword(){
+  const o = prompt('Old password:'); if(!o) return; const n = prompt('New password (at least 10 characters, letters and digits):'); if(!n) return;
+  API.post('/api/auth/password', { oldPassword: o, newPassword: n }).then(() => alert('Password changed. Other devices have been logged out.')).catch(x => alert(x.message));
+}
+init().catch(e => { document.body.innerHTML = `<div class="center"><div class="card">Error: ${esc(e.message)}</div></div>`; });
+</script>
+<script src="/app/lobby-extra.js"></script>
+<style>#installHelp[hidden]{display:none !important;}</style>
+<div class="center" id="installHelp" hidden style="position:fixed;inset:0;z-index:300;background:rgba(20,14,6,.7);min-height:0;">
+  <div class="card" style="max-width:380px;">
+    <h2>📲 Install the app</h2>
+    <div id="installText"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:.8rem;"><button class="btn" onclick="document.getElementById('installHelp').hidden=true">Got it</button></div>
+  </div>
+</div>
+<script>
+// Install as an app (PWA). Chrome/Edge/Android: the browser's own install dialog.
+// iPhone/iPad (Safari) can't do that – we show a "Share → Add to Home Screen" guide.
+(function(){
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if(standalone) return;                                   // already running as an app
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let deferred = null;
+  function addBtn(){
+    if(document.getElementById('installBtn')) return;
+    const who = document.getElementById('who'); if(!who) return;
+    who.parentElement.insertAdjacentHTML('afterbegin', '<button class="btn small" id="installBtn">📲 App</button>');
+    document.getElementById('installBtn').onclick = async () => {
+      if(deferred){ deferred.prompt(); const r = await deferred.userChoice; if(r.outcome === 'accepted') document.getElementById('installBtn').remove(); deferred = null; return; }
+      document.getElementById('installText').innerHTML = ios
+        ? '<p>On iPhone/iPad in <strong>Safari</strong>:</p><ol><li>tap <strong>Share</strong> (the square with an up arrow),</li><li>choose <strong>Add to Home Screen</strong>,</li><li>confirm with <strong>Add</strong>.</li></ol><p class="muted">Game World then opens from your home screen as a standalone app.</p>'
+        : '<p>Open the browser menu (⋮) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. In Chrome/Edge on a computer there is also an install icon on the right of the address bar.</p>';
+      document.getElementById('installHelp').hidden = false;
+    };
+  }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; addBtn(); });
+  window.addEventListener('appinstalled', () => { const b = document.getElementById('installBtn'); if(b) b.remove(); });
+  if(ios) window.addEventListener('load', addBtn);
+})();
+</script>
+</body></html>

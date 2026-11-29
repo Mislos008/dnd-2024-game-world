@@ -1,0 +1,24 @@
+{
+  "name": "dnd-2024-game-world",
+  "version": "1.0.0",
+  "description": "D&D 2024 game world: characters, campaigns, live DM table and open (SRD 5.2.1 / OGL / CC-BY) game content",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "seed:update": "node scripts/seed.js --update",
+    "admin": "node scripts/create-admin.js",
+    "invite": "node scripts/invite.js",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2",
+    "ws": "^8.22.0"
+  },
+  "license": "MIT",
+  "author": "Mislos"
+}

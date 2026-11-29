@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1a1208">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Game World">
+<title>Content editor · D&amp;D 2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4">
+<style>
+  .layout{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:1rem;}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
+  .list{max-height:72vh;overflow:auto;border:1px solid var(--borderl);border-radius:6px;background:#fffdf7;}
+  .item{padding:.35rem .6rem;border-bottom:1px solid var(--borderl);cursor:pointer;display:flex;justify-content:space-between;gap:.4rem;align-items:center;}
+  .item:hover{background:rgba(184,134,43,.1);} .item.sel{background:rgba(184,134,43,.25);}
+  .item img{width:26px;height:26px;object-fit:cover;border-radius:4px;}
+  .src{font-size:.65rem;font-family:'Cinzel',serif;font-weight:700;padding:0 .35rem;border-radius:8px;white-space:nowrap;}
+  .src.base{background:#e6dcc4;} .src.homebrew{background:var(--green);color:#fff;} .src.override{background:var(--blue);color:#fff;}
+  .tabs{display:flex;gap:.3rem;margin:.4rem 0 .6rem;} .tabs .btn.on{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.2rem .8rem;}
+  .fgrid .wide{grid-column:1/-1;}
+  .checks{display:flex;flex-wrap:wrap;gap:.2rem .8rem;} .checks label{display:flex;align-items:center;gap:.25rem;text-transform:none;font-family:inherit;font-size:.95rem;color:var(--ink);margin:0;letter-spacing:0;font-weight:400;}
+  .checks input{width:auto;}
+  .rows .r{display:grid;gap:.3rem;align-items:center;margin-bottom:.3rem;padding:.3rem;border:1px dashed var(--borderl);border-radius:6px;background:#fffdf7;}
+  .rows .r input,.rows .r select{padding:.3rem .4rem;font-size:.9rem;min-width:0;}
+  @media (max-width:700px){ .rows .r{grid-template-columns:1fr 1fr !important;} }
+  .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem;} .stats div{text-align:center;font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;color:var(--ink3);}
+  .imgbox{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;} .imgbox img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);background:#fff;}
+  .imgbox .ph{width:110px;height:110px;border-radius:8px;border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:2rem;}
+  textarea#json{min-height:360px;}
+  .preview{font-size:.85rem;color:var(--ink3);background:#fffdf7;border:1px solid var(--borderl);border-radius:6px;padding:.4rem .6rem;margin-top:.3rem;overflow-wrap:anywhere;}
+  .rt-wrap{position:relative;border:1.5px solid var(--borderl);border-radius:6px;background:#fffdf7;transition:border-color .15s,outline .15s;}
+  .rt-wrap:focus-within{outline:2px solid var(--gold);border-color:var(--gold);}
+  .rt-wrap.ro{background:#f7f2e4;opacity:.85;}
+  .rt-bar{display:flex;align-items:center;gap:.35rem;padding:.22rem .45rem;border-bottom:1px dashed var(--borderl);background:rgba(184,134,43,.08);border-radius:5px 5px 0 0;}
+  .rt-btn{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:.78rem;line-height:1;padding:.22rem .52rem;border:1.5px solid var(--border);border-radius:4px;background:#fffdf7;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;user-select:none;}
+  .rt-btn:hover{background:rgba(184,134,43,.22);border-color:var(--gold);}
+  .rt-btn.on{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);}
+  .rt-hint{font-size:.74rem;color:var(--ink3);margin-left:auto;}
+  .rt-ed{min-height:72px;padding:.45rem .6rem;font-family:'Crimson Text',Georgia,serif;font-size:1rem;line-height:1.45;color:var(--ink);outline:none;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .rt-ed.compact{min-height:36px;padding:.3rem .45rem;font-size:.95rem;}
+  .rt-ed:empty::before{content:attr(data-ph);color:var(--ink3);opacity:.65;pointer-events:none;}
+  .rt-ed b,.rt-ed strong{font-weight:700;color:#140c04;}
+</style></head>
+<body>
+<div class="topbar"><span class="brand">📚 Content editor <span id="scopeName" style="color:#c9b48a;font-size:.85rem;"></span></span>
+  <span class="row"><a class="btn small" href="/app/">← Game World</a><button class="btn small" onclick="API.logout()">Log out</button></span></div>
+<div class="wrap">
+  <div class="card">
+    <div class="row">
+      <select id="type" style="width:auto;"></select>
+      <input id="q" class="grow" placeholder="Search by name…">
+      <select id="scope" style="width:auto;"><option value="all">everything</option><option value="homebrew">campaign only (homebrew and edited)</option><option value="base">base only (SRD)</option></select>
+      <button class="btn primary" id="newBtn">+ New entry</button>
+    </div>
+    <p class="muted" id="help" style="margin:.5rem 0 0;"></p>
+  </div>
+  <div class="layout">
+    <div class="card" style="padding:.6rem;"><div class="muted" id="count" style="margin-bottom:.3rem;"></div><div class="list" id="list"></div></div>
+    <div class="card" id="detail"><p class="muted">Pick an entry from the list or create a new one.</p></div>
+  </div>
+</div>
+<script src="/api.js?v=2"></script>
+<script src="/app/editor.js?v=2"></script>
+</body></html>

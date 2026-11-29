@@ -1,0 +1,3222 @@
+{
+ "weapon": {
+  "club": {
+   "weight": 2,
+   "cost": "1 SP"
+  },
+  "dagger": {
+   "weight": 1,
+   "cost": "2 GP"
+  },
+  "greatclub": {
+   "weight": 10,
+   "cost": "2 SP"
+  },
+  "handaxe": {
+   "weight": 2,
+   "cost": "5 GP"
+  },
+  "javelin": {
+   "weight": 2,
+   "cost": "5 SP"
+  },
+  "light hammer": {
+   "weight": 2,
+   "cost": "2 GP"
+  },
+  "mace": {
+   "weight": 4,
+   "cost": "5 GP"
+  },
+  "quarterstaff": {
+   "weight": 4,
+   "cost": "2 SP"
+  },
+  "sickle": {
+   "weight": 2,
+   "cost": "1 GP"
+  },
+  "spear": {
+   "weight": 3,
+   "cost": "1 GP"
+  },
+  "dart": {
+   "weight": 0.25,
+   "cost": "5 CP"
+  },
+  "light crossbow": {
+   "weight": 5,
+   "cost": "25 GP"
+  },
+  "shortbow": {
+   "weight": 2,
+   "cost": "25 GP"
+  },
+  "sling": {
+   "weight": 0,
+   "cost": "1 SP"
+  },
+  "battleaxe": {
+   "weight": 4,
+   "cost": "10 GP"
+  },
+  "flail": {
+   "weight": 2,
+   "cost": "10 GP"
+  },
+  "glaive": {
+   "weight": 6,
+   "cost": "20 GP"
+  },
+  "greataxe": {
+   "weight": 7,
+   "cost": "30 GP"
+  },
+  "greatsword": {
+   "weight": 6,
+   "cost": "50 GP"
+  },
+  "halberd": {
+   "weight": 6,
+   "cost": "20 GP"
+  },
+  "lance": {
+   "weight": 6,
+   "cost": "10 GP"
+  },
+  "longsword": {
+   "weight": 3,
+   "cost": "15 GP"
+  },
+  "maul": {
+   "weight": 10,
+   "cost": "10 GP"
+  },
+  "morningstar": {
+   "weight": 4,
+   "cost": "15 GP"
+  },
+  "pike": {
+   "weight": 18,
+   "cost": "5 GP"
+  },
+  "rapier": {
+   "weight": 2,
+   "cost": "25 GP"
+  },
+  "scimitar": {
+   "weight": 3,
+   "cost": "25 GP"
+  },
+  "shortsword": {
+   "weight": 2,
+   "cost": "10 GP"
+  },
+  "trident": {
+   "weight": 4,
+   "cost": "5 GP"
+  },
+  "warhammer": {
+   "weight": 5,
+   "cost": "15 GP"
+  },
+  "war pick": {
+   "weight": 2,
+   "cost": "5 GP"
+  },
+  "whip": {
+   "weight": 3,
+   "cost": "2 GP"
+  },
+  "blowgun": {
+   "weight": 1,
+   "cost": "10 GP"
+  },
+  "hand crossbow": {
+   "weight": 3,
+   "cost": "75 GP"
+  },
+  "heavy crossbow": {
+   "weight": 18,
+   "cost": "50 GP"
+  },
+  "longbow": {
+   "weight": 2,
+   "cost": "50 GP"
+  },
+  "musket": {
+   "weight": 10,
+   "cost": "500 GP"
+  },
+  "pistol": {
+   "weight": 3,
+   "cost": "250 GP"
+  }
+ },
+ "armor": {
+  "padded armor": {
+   "weight": 8,
+   "cost": "5 GP",
+   "mode": "light"
+  },
+  "leather armor": {
+   "weight": 10,
+   "cost": "10 GP",
+   "mode": "light"
+  },
+  "studded leather armor": {
+   "weight": 13,
+   "cost": "45 GP",
+   "mode": "light"
+  },
+  "hide armor": {
+   "weight": 12,
+   "cost": "10 GP",
+   "mode": "medium"
+  },
+  "chain shirt": {
+   "weight": 20,
+   "cost": "50 GP",
+   "mode": "medium"
+  },
+  "scale mail": {
+   "weight": 45,
+   "cost": "50 GP",
+   "mode": "medium"
+  },
+  "breastplate": {
+   "weight": 20,
+   "cost": "400 GP",
+   "mode": "medium"
+  },
+  "half plate armor": {
+   "weight": 40,
+   "cost": "750 GP",
+   "mode": "medium"
+  },
+  "ring mail": {
+   "weight": 40,
+   "cost": "30 GP",
+   "mode": "heavy"
+  },
+  "chain mail": {
+   "weight": 55,
+   "cost": "75 GP",
+   "mode": "heavy"
+  },
+  "splint armor": {
+   "weight": 60,
+   "cost": "200 GP",
+   "mode": "heavy"
+  },
+  "plate armor": {
+   "weight": 65,
+   "cost": "1,500 GP",
+   "mode": "heavy"
+  },
+  "shield": {
+   "weight": 6,
+   "cost": "10 GP",
+   "mode": "shield"
+  }
+ },
+ "species": {
+  "dragonborn": {
+   "options": {
+    "label": "Draconic Ancestry",
+    "list": [
+     {
+      "name": "Black",
+      "desc": "Acid"
+     },
+     {
+      "name": "Blue",
+      "desc": "Lightning"
+     },
+     {
+      "name": "Brass",
+      "desc": "Fire"
+     },
+     {
+      "name": "Bronze",
+      "desc": "Lightning"
+     },
+     {
+      "name": "Copper",
+      "desc": "Acid"
+     },
+     {
+      "name": "Gold",
+      "desc": "Fire"
+     },
+     {
+      "name": "Green",
+      "desc": "Poison"
+     },
+     {
+      "name": "Red",
+      "desc": "Fire"
+     },
+     {
+      "name": "Silver",
+      "desc": "Cold"
+     },
+     {
+      "name": "White",
+      "desc": "Cold"
+     }
+    ]
+   },
+   "new2024": false
+  },
+  "dwarf": {
+   "hpPerLevel": 1,
+   "new2024": false
+  },
+  "elf": {
+   "options": {
+    "label": "Elven Lineage",
+    "list": [
+     {
+      "name": "Drow",
+      "desc": "Darkvision 120 ft; cantrip Dancing Lights; Lv 3 Faerie Fire; Lv 5 Darkness.",
+      "darkvision": 120
+     },
+     {
+      "name": "High Elf",
+      "desc": "Prestidigitation cantrip (swap for another Wizard cantrip after a Long Rest); Lv 3 Detect Magic; Lv 5 Misty Step."
+     },
+     {
+      "name": "Wood Elf",
+      "desc": "Speed 35 ft; cantrip Druidcraft; Lv 3 Longstrider; Lv 5 Pass without Trace.",
+      "speed": 35
+     }
+    ]
+   },
+   "new2024": false
+  },
+  "gnome": {
+   "options": {
+    "label": "Gnomish Lineage",
+    "list": [
+     {
+      "name": "Forest Gnome",
+      "desc": "Cantrip Minor Illusion; Speak with Animals PB×/Long Rest bez slotu."
+     },
+     {
+      "name": "Rock Gnome",
+      "desc": "Mending and Prestidigitation cantrips; spend 10 minutes to build a Tiny clockwork device."
+     }
+    ]
+   },
+   "new2024": false
+  },
+  "goliath": {
+   "options": {
+    "label": "Giant Ancestry",
+    "list": [
+     {
+      "name": "Cloud's Jaunt",
+      "desc": "Bonus Action: teleport up to 30 ft."
+     },
+     {
+      "name": "Fire's Burn",
+      "desc": "On a hit: +1d10 Fire damage."
+     },
+     {
+      "name": "Frost's Chill",
+      "desc": "On a hit: +1d6 Cold damage and the target's Speed −10 ft."
+     },
+     {
+      "name": "Hill's Tumble",
+      "desc": "On a hit: a Large or smaller target has the Prone condition."
+     },
+     {
+      "name": "Stone's Endurance",
+      "desc": "Reaction: reduce the damage by 1d12 + CON modifier."
+     },
+     {
+      "name": "Storm's Thunder",
+      "desc": "Reaction when hit by a creature within 60 ft: it takes 1d8 Thunder damage."
+     }
+    ]
+   },
+   "new2024": true
+  },
+  "halfling": {
+   "new2024": false
+  },
+  "human": {
+   "new2024": false
+  },
+  "orc": {
+   "new2024": true
+  },
+  "tiefling": {
+   "options": {
+    "label": "Fiendish Legacy",
+    "list": [
+     {
+      "name": "Abyssal",
+      "desc": "Resistance to Poison; Poison Spray cantrip; Lv 3 Ray of Sickness; Lv 5 Hold Person."
+     },
+     {
+      "name": "Chthonic",
+      "desc": "Resistance to Necrotic; Chill Touch cantrip; Lv 3 False Life; Lv 5 Ray of Enfeeblement."
+     },
+     {
+      "name": "Infernal",
+      "desc": "Resistance to Fire; Fire Bolt cantrip; Lv 3 Hellish Rebuke; Lv 5 Darkness."
+     }
+    ]
+   },
+   "new2024": false
+  }
+ },
+ "feat": {
+  "ability score improvement": {
+   "asi": [
+    "any"
+   ],
+   "asiPoints": 2
+  },
+  "grappler": {
+   "asi": [
+    "str",
+    "dex"
+   ]
+  },
+  "boon of combat prowess": {
+   "asi": [
+    "any"
+   ]
+  },
+  "boon of dimensional travel": {
+   "asi": [
+    "any"
+   ]
+  },
+  "boon of fate": {
+   "asi": [
+    "any"
+   ]
+  },
+  "boon of irresistible offense": {
+   "asi": [
+    "str",
+    "dex",
+    "con"
+   ]
+  },
+  "boon of spell recall": {
+   "asi": [
+    "int",
+    "wis",
+    "cha"
+   ]
+  },
+  "boon of the night spirit": {
+   "asi": [
+    "any"
+   ]
+  },
+  "boon of truesight": {
+   "asi": [
+    "any"
+   ]
+  }
+ },
+ "class": {
+  "barbarian": {
+   "name": "Barbarian",
+   "hd": "d12",
+   "sp": "STR",
+   "saves": [
+    "str",
+    "con"
+   ],
+   "slots": null,
+   "features": [
+    [
+     1,
+     "Rage, Unarmored Defense, Weapon Mastery"
+    ],
+    [
+     2,
+     "Danger Sense, Reckless Attack"
+    ],
+    [
+     3,
+     "Subclass, Primal Knowledge"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Extra Attack, Fast Movement"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     7,
+     "Feral Instinct, Instinctive Pounce"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Brutal Strike"
+    ],
+    [
+     10,
+     "Subclass feature"
+    ],
+    [
+     11,
+     "Relentless Rage"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     13,
+     "Improved Brutal Strike"
+    ],
+    [
+     14,
+     "Subclass feature"
+    ],
+    [
+     15,
+     "Persistent Rage"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Improved Brutal Strike"
+    ],
+    [
+     18,
+     "Indomitable Might"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Primal Champion"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Animal Handling",
+     "Athletics",
+     "Intimidation",
+     "Nature",
+     "Perception",
+     "Survival"
+    ],
+    "weapons": [
+     "simple",
+     "martial"
+    ],
+    "armor": [
+     "light",
+     "medium",
+     "shield"
+    ],
+    "tools": "",
+    "equip": [
+     "Greataxe, 4 Handaxes, Explorer's Pack, 15 GP",
+     "75 GP"
+    ],
+    "mastery": [
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      10,
+      4
+     ]
+    ]
+   },
+   "prepared": null,
+   "cantrips": null
+  },
+  "bard": {
+   "name": "Bard",
+   "hd": "d8",
+   "sp": "CHA",
+   "saves": [
+    "dex",
+    "cha"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Bardic Inspiration, Spellcasting"
+    ],
+    [
+     2,
+     "Expertise, Jack of All Trades"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Font of Inspiration"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     7,
+     "Countercharm"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Expertise"
+    ],
+    [
+     10,
+     "Magical Secrets"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     14,
+     "Subclass feature"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     18,
+     "Superior Inspiration"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Words of Creation"
+    ]
+   ],
+   "start": {
+    "skills": 3,
+    "list": [
+     "Acrobatics",
+     "Animal Handling",
+     "Arcana",
+     "Athletics",
+     "Deception",
+     "History",
+     "Insight",
+     "Intimidation",
+     "Investigation",
+     "Medicine",
+     "Nature",
+     "Perception",
+     "Performance",
+     "Persuasion",
+     "Religion",
+     "Sleight of Hand",
+     "Stealth",
+     "Survival"
+    ],
+    "weapons": [
+     "simple"
+    ],
+    "armor": [
+     "light"
+    ],
+    "tools": "3 Musical Instruments",
+    "equip": [
+     "Leather Armor, 2 Daggers, Musical Instrument, Entertainer's Pack, 19 GP",
+     "90 GP"
+    ],
+    "expertise": [
+     [
+      2,
+      2
+     ],
+     [
+      9,
+      4
+     ]
+    ]
+   },
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "cantrips": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     10,
+     4
+    ]
+   ]
+  },
+  "cleric": {
+   "name": "Cleric",
+   "hd": "d8",
+   "sp": "WIS",
+   "saves": [
+    "wis",
+    "cha"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Spellcasting, Divine Order"
+    ],
+    [
+     2,
+     "Channel Divinity"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Sear Undead"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     7,
+     "Blessed Strikes"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     10,
+     "Divine Intervention"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     14,
+     "Improved Blessed Strikes"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Subclass feature"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Greater Divine Intervention"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "History",
+     "Insight",
+     "Medicine",
+     "Persuasion",
+     "Religion"
+    ],
+    "weapons": [
+     "simple"
+    ],
+    "armor": [
+     "light",
+     "medium",
+     "shield"
+    ],
+    "tools": "",
+    "equip": [
+     "Chain Shirt, Shield, Mace, Holy Symbol, Priest's Pack, 7 GP",
+     "110 GP"
+    ]
+   },
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "cantrips": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     10,
+     5
+    ]
+   ]
+  },
+  "druid": {
+   "name": "Druid",
+   "hd": "d8",
+   "sp": "WIS",
+   "saves": [
+    "int",
+    "wis"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Spellcasting, Druidic, Primal Order"
+    ],
+    [
+     2,
+     "Wild Shape, Wild Companion"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Wild Resurgence"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     7,
+     "Elemental Fury"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     10,
+     "Subclass feature"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     14,
+     "Subclass feature"
+    ],
+    [
+     15,
+     "Improved Elemental Fury"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     18,
+     "Beast Spells"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Archdruid"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Arcana",
+     "Animal Handling",
+     "Insight",
+     "Medicine",
+     "Nature",
+     "Perception",
+     "Religion",
+     "Survival"
+    ],
+    "weapons": [
+     "simple"
+    ],
+    "armor": [
+     "light",
+     "shield"
+    ],
+    "tools": "Herbalism Kit",
+    "equip": [
+     "Leather Armor, Shield, Sickle, Druidic Focus (Quarterstaff), Explorer's Pack, Herbalism Kit, 9 GP",
+     "50 GP"
+    ],
+    "langs": [
+     "Druidic"
+    ]
+   },
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "cantrips": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     10,
+     4
+    ]
+   ]
+  },
+  "fighter": {
+   "name": "Fighter",
+   "hd": "d10",
+   "sp": "STR or DEX",
+   "saves": [
+    "str",
+    "con"
+   ],
+   "slots": null,
+   "features": [
+    [
+     1,
+     "Fighting Style, Second Wind, Weapon Mastery"
+    ],
+    [
+     2,
+     "Action Surge, Tactical Mind"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Extra Attack, Tactical Shift"
+    ],
+    [
+     6,
+     "Ability Score Improvement"
+    ],
+    [
+     7,
+     "Subclass feature"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Indomitable, Tactical Master"
+    ],
+    [
+     10,
+     "Subclass feature"
+    ],
+    [
+     11,
+     "Two Extra Attacks"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     13,
+     "Indomitable (2 uses), Studied Attacks"
+    ],
+    [
+     14,
+     "Ability Score Improvement"
+    ],
+    [
+     15,
+     "Subclass feature"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Action Surge (2 uses), Indomitable (3 uses)"
+    ],
+    [
+     18,
+     "Subclass feature"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Three Extra Attacks"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Acrobatics",
+     "Animal Handling",
+     "Athletics",
+     "History",
+     "Insight",
+     "Intimidation",
+     "Persuasion",
+     "Perception",
+     "Survival"
+    ],
+    "weapons": [
+     "simple",
+     "martial"
+    ],
+    "armor": [
+     "light",
+     "medium",
+     "heavy",
+     "shield"
+    ],
+    "tools": "",
+    "equip": [
+     "Chain Mail, Greatsword, Flail, 8 Javelins, Dungeoneer's Pack, 4 GP",
+     "Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Dungeoneer's Pack, 11 GP",
+     "155 GP"
+    ],
+    "mastery": [
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      10,
+      5
+     ],
+     [
+      16,
+      6
+     ]
+    ]
+   },
+   "prepared": null,
+   "cantrips": null
+  },
+  "monk": {
+   "name": "Monk",
+   "hd": "d8",
+   "sp": "DEX a WIS",
+   "saves": [
+    "str",
+    "dex"
+   ],
+   "slots": null,
+   "features": [
+    [
+     1,
+     "Martial Arts, Unarmored Defense"
+    ],
+    [
+     2,
+     "Monk's Focus, Unarmored Movement, Uncanny Metabolism"
+    ],
+    [
+     3,
+     "Deflect Attacks, Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement, Slow Fall"
+    ],
+    [
+     5,
+     "Extra Attack, Stunning Strike"
+    ],
+    [
+     6,
+     "Empowered Strikes, Subclass feature"
+    ],
+    [
+     7,
+     "Evasion"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Acrobatic Movement"
+    ],
+    [
+     10,
+     "Heightened Focus, Self-Restoration"
+    ],
+    [
+     11,
+     "Subclass feature"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     13,
+     "Deflect Energy"
+    ],
+    [
+     14,
+     "Disciplined Survivor"
+    ],
+    [
+     15,
+     "Perfect Focus"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Subclass feature"
+    ],
+    [
+     18,
+     "Superior Defense"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Body and Mind"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Acrobatics",
+     "Athletics",
+     "History",
+     "Insight",
+     "Religion",
+     "Stealth"
+    ],
+    "weapons": [
+     "simple",
+     "martialLight"
+    ],
+    "armor": [],
+    "tools": "1 Artisan's Tools or Musical Instrument",
+    "equip": [
+     "Spear, 5 Daggers, Artisan's Tools or Musical Instrument, Explorer's Pack, 11 GP",
+     "50 GP"
+    ]
+   },
+   "prepared": null,
+   "cantrips": null
+  },
+  "paladin": {
+   "name": "Paladin",
+   "hd": "d10",
+   "sp": "STR a CHA",
+   "saves": [
+    "wis",
+    "cha"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Lay On Hands, Spellcasting, Weapon Mastery"
+    ],
+    [
+     2,
+     "Fighting Style, Paladin's Smite"
+    ],
+    [
+     3,
+     "Channel Divinity, Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Extra Attack, Faithful Steed"
+    ],
+    [
+     6,
+     "Aura of Protection"
+    ],
+    [
+     7,
+     "Subclass feature"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Abjure Foes"
+    ],
+    [
+     10,
+     "Aura of Courage"
+    ],
+    [
+     11,
+     "Radiant Strikes"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     14,
+     "Restoring Touch"
+    ],
+    [
+     15,
+     "Subclass feature"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     18,
+     "Aura Expansion"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Subclass feature"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Athletics",
+     "Insight",
+     "Intimidation",
+     "Medicine",
+     "Persuasion",
+     "Religion"
+    ],
+    "weapons": [
+     "simple",
+     "martial"
+    ],
+    "armor": [
+     "light",
+     "medium",
+     "heavy",
+     "shield"
+    ],
+    "tools": "",
+    "equip": [
+     "Chain Mail, Shield, Longsword, 6 Javelins, Holy Symbol, Priest's Pack, 9 GP",
+     "150 GP"
+    ],
+    "mastery": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "prepared": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    14,
+    14,
+    15,
+    15
+   ],
+   "cantrips": null
+  },
+  "ranger": {
+   "name": "Ranger",
+   "hd": "d10",
+   "sp": "DEX a WIS",
+   "saves": [
+    "str",
+    "dex"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Spellcasting, Favored Enemy, Weapon Mastery"
+    ],
+    [
+     2,
+     "Deft Explorer, Fighting Style"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Extra Attack"
+    ],
+    [
+     6,
+     "Roving"
+    ],
+    [
+     7,
+     "Subclass feature"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Expertise"
+    ],
+    [
+     10,
+     "Tireless"
+    ],
+    [
+     11,
+     "Subclass feature"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     13,
+     "Relentless Hunter"
+    ],
+    [
+     14,
+     "Nature's Veil"
+    ],
+    [
+     15,
+     "Subclass feature"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Precise Hunter"
+    ],
+    [
+     18,
+     "Feral Senses"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Foe Slayer"
+    ]
+   ],
+   "start": {
+    "skills": 3,
+    "list": [
+     "Animal Handling",
+     "Athletics",
+     "Insight",
+     "Investigation",
+     "Nature",
+     "Perception",
+     "Stealth",
+     "Survival"
+    ],
+    "weapons": [
+     "simple",
+     "martial"
+    ],
+    "armor": [
+     "light",
+     "medium",
+     "shield"
+    ],
+    "tools": "",
+    "equip": [
+     "Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Druidic Focus (sprig of mistletoe), Explorer's Pack, 7 GP",
+     "150 GP"
+    ],
+    "mastery": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expertise": [
+     [
+      2,
+      1
+     ],
+     [
+      9,
+      3
+     ]
+    ],
+    "extraLangs": [
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "prepared": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    9,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    14,
+    14,
+    15,
+    15
+   ],
+   "cantrips": null
+  },
+  "rogue": {
+   "name": "Rogue",
+   "hd": "d8",
+   "sp": "DEX",
+   "saves": [
+    "dex",
+    "int"
+   ],
+   "slots": null,
+   "features": [
+    [
+     1,
+     "Expertise, Sneak Attack, Thieves' Cant, Weapon Mastery"
+    ],
+    [
+     2,
+     "Cunning Action"
+    ],
+    [
+     3,
+     "Subclass, Steady Aim"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Cunning Strike, Uncanny Dodge"
+    ],
+    [
+     6,
+     "Expertise"
+    ],
+    [
+     7,
+     "Evasion, Reliable Talent"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Subclass feature"
+    ],
+    [
+     10,
+     "Ability Score Improvement"
+    ],
+    [
+     11,
+     "Improved Cunning Strike"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     13,
+     "Subclass feature"
+    ],
+    [
+     14,
+     "Devious Strikes"
+    ],
+    [
+     15,
+     "Slippery Mind"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Subclass feature"
+    ],
+    [
+     18,
+     "Elusive"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Stroke of Luck"
+    ]
+   ],
+   "start": {
+    "skills": 4,
+    "list": [
+     "Acrobatics",
+     "Athletics",
+     "Deception",
+     "Insight",
+     "Intimidation",
+     "Investigation",
+     "Perception",
+     "Persuasion",
+     "Sleight of Hand",
+     "Stealth"
+    ],
+    "weapons": [
+     "simple",
+     "martialFinesseLight"
+    ],
+    "armor": [
+     "light"
+    ],
+    "tools": "Thieves' Tools",
+    "equip": [
+     "Leather Armor, 2 Daggers, Shortsword, Shortbow, 20 Arrows, Quiver, Thieves' Tools, Burglar's Pack, 8 GP",
+     "100 GP"
+    ],
+    "mastery": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expertise": [
+     [
+      1,
+      2
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    "langs": [
+     "Thieves' Cant"
+    ]
+   },
+   "prepared": null,
+   "cantrips": null
+  },
+  "sorcerer": {
+   "name": "Sorcerer",
+   "hd": "d6",
+   "sp": "CHA",
+   "saves": [
+    "con",
+    "cha"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Spellcasting, Innate Sorcery"
+    ],
+    [
+     2,
+     "Font of Magic, Metamagic"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Sorcerous Restoration"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     7,
+     "Sorcery Incarnate"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     10,
+     "Metamagic"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     14,
+     "Subclass feature"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Metamagic"
+    ],
+    [
+     18,
+     "Subclass feature"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Arcane Apotheosis"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Arcana",
+     "Deception",
+     "Insight",
+     "Intimidation",
+     "Persuasion",
+     "Religion"
+    ],
+    "weapons": [
+     "simple"
+    ],
+    "armor": [],
+    "tools": "",
+    "equip": [
+     "Spear, 2 Daggers, Arcane Focus (crystal), Dungeoneer's Pack, 28 GP",
+     "50 GP"
+    ]
+   },
+   "prepared": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "cantrips": [
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     10,
+     6
+    ]
+   ]
+  },
+  "warlock": {
+   "name": "Warlock",
+   "hd": "d8",
+   "sp": "CHA",
+   "saves": [
+    "wis",
+    "cha"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Eldritch Invocations, Pact Magic"
+    ],
+    [
+     2,
+     "Magical Cunning"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     9,
+     "Contact Patron"
+    ],
+    [
+     10,
+     "Subclass feature"
+    ],
+    [
+     11,
+     "Mystic Arcanum (level 6)"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     13,
+     "Mystic Arcanum (level 7)"
+    ],
+    [
+     14,
+     "Subclass feature"
+    ],
+    [
+     15,
+     "Mystic Arcanum (level 8)"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     17,
+     "Mystic Arcanum (level 9)"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Eldritch Master"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Arcana",
+     "Deception",
+     "History",
+     "Intimidation",
+     "Investigation",
+     "Nature",
+     "Religion"
+    ],
+    "weapons": [
+     "simple"
+    ],
+    "armor": [
+     "light"
+    ],
+    "tools": "",
+    "equip": [
+     "Leather Armor, Sickle, 2 Daggers, Arcane Focus (orb), Book (occult lore), Scholar's Pack, 15 GP",
+     "100 GP"
+    ]
+   },
+   "prepared": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    15,
+    15
+   ],
+   "cantrips": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     10,
+     4
+    ]
+   ]
+  },
+  "wizard": {
+   "name": "Wizard",
+   "hd": "d6",
+   "sp": "INT",
+   "saves": [
+    "int",
+    "wis"
+   ],
+   "slots": true,
+   "features": [
+    [
+     1,
+     "Spellcasting, Ritual Adept, Arcane Recovery"
+    ],
+    [
+     2,
+     "Scholar"
+    ],
+    [
+     3,
+     "Subclass"
+    ],
+    [
+     4,
+     "Ability Score Improvement"
+    ],
+    [
+     5,
+     "Memorize Spell"
+    ],
+    [
+     6,
+     "Subclass feature"
+    ],
+    [
+     8,
+     "Ability Score Improvement"
+    ],
+    [
+     10,
+     "Subclass feature"
+    ],
+    [
+     12,
+     "Ability Score Improvement"
+    ],
+    [
+     14,
+     "Subclass feature"
+    ],
+    [
+     16,
+     "Ability Score Improvement"
+    ],
+    [
+     18,
+     "Spell Mastery"
+    ],
+    [
+     19,
+     "Epic Boon"
+    ],
+    [
+     20,
+     "Signature Spells"
+    ]
+   ],
+   "start": {
+    "skills": 2,
+    "list": [
+     "Arcana",
+     "History",
+     "Insight",
+     "Investigation",
+     "Medicine",
+     "Nature",
+     "Religion"
+    ],
+    "weapons": [
+     "simple"
+    ],
+    "armor": [],
+    "tools": "",
+    "equip": [
+     "2 Daggers, Arcane Focus (Quarterstaff), Robe, Spellbook, Scholar's Pack, 5 GP",
+     "55 GP"
+    ],
+    "expertise": [
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "prepared": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "cantrips": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     10,
+     5
+    ]
+   ]
+  }
+ },
+ "subclass": {
+  "life domain": {
+   "spells": [
+    [
+     3,
+     [
+      "Aid",
+      "Bless",
+      "Cure Wounds",
+      "Lesser Restoration"
+     ]
+    ],
+    [
+     5,
+     [
+      "Mass Healing Word",
+      "Revivify"
+     ]
+    ],
+    [
+     7,
+     [
+      "Aura of Life",
+      "Death Ward"
+     ]
+    ],
+    [
+     9,
+     [
+      "Greater Restoration",
+      "Mass Cure Wounds"
+     ]
+    ]
+   ]
+  },
+  "oath of devotion": {
+   "spells": [
+    [
+     3,
+     [
+      "Protection from Evil and Good",
+      "Shield of Faith"
+     ]
+    ],
+    [
+     5,
+     [
+      "Aid",
+      "Zone of Truth"
+     ]
+    ],
+    [
+     9,
+     [
+      "Beacon of Hope",
+      "Dispel Magic"
+     ]
+    ],
+    [
+     13,
+     [
+      "Freedom of Movement",
+      "Guardian of Faith"
+     ]
+    ],
+    [
+     17,
+     [
+      "Commune",
+      "Flame Strike"
+     ]
+    ]
+   ]
+  },
+  "draconic sorcery": {
+   "spells": [
+    [
+     3,
+     [
+      "Alter Self",
+      "Chromatic Orb",
+      "Command",
+      "Dragon's Breath"
+     ]
+    ],
+    [
+     5,
+     [
+      "Fear",
+      "Fly"
+     ]
+    ],
+    [
+     7,
+     [
+      "Arcane Eye",
+      "Charm Monster"
+     ]
+    ],
+    [
+     9,
+     [
+      "Legend Lore",
+      "Summon Dragon"
+     ]
+    ]
+   ]
+  },
+  "fiend patron": {
+   "spells": [
+    [
+     3,
+     [
+      "Burning Hands",
+      "Command",
+      "Scorching Ray",
+      "Suggestion"
+     ]
+    ],
+    [
+     5,
+     [
+      "Fireball",
+      "Stinking Cloud"
+     ]
+    ],
+    [
+     7,
+     [
+      "Fire Shield",
+      "Wall of Fire"
+     ]
+    ],
+    [
+     9,
+     [
+      "Geas",
+      "Insect Plague"
+     ]
+    ]
+   ]
+  }
+ },
+ "magic_item": {
+  "weapon +1": {
+   "fx": {
+    "atk": 1
+   },
+   "base": "weapon"
+  },
+  "weapon +2": {
+   "fx": {
+    "atk": 2
+   },
+   "base": "weapon"
+  },
+  "weapon +3": {
+   "fx": {
+    "atk": 3
+   },
+   "base": "weapon"
+  },
+  "armor +1": {
+   "fx": {
+    "ac": 1
+   },
+   "base": "armor"
+  },
+  "armor +2": {
+   "fx": {
+    "ac": 2
+   },
+   "base": "armor"
+  },
+  "armor +3": {
+   "fx": {
+    "ac": 3
+   },
+   "base": "armor"
+  },
+  "shield +1": {
+   "fx": {
+    "ac": 1
+   },
+   "base": "shield"
+  },
+  "shield +2": {
+   "fx": {
+    "ac": 2
+   },
+   "base": "shield"
+  },
+  "shield +3": {
+   "fx": {
+    "ac": 3
+   },
+   "base": "shield"
+  },
+  "wand of the war mage +1": {
+   "fx": {
+    "spellAtk": 1
+   },
+   "w": 1
+  },
+  "rod of the pact keeper +1": {
+   "fx": {
+    "spellAtk": 1,
+    "spellDc": 1
+   },
+   "w": 2
+  },
+  "amulet of the devout +1": {
+   "fx": {
+    "spellAtk": 1,
+    "spellDc": 1
+   },
+   "w": 1
+  },
+  "arcane grimoire +1": {
+   "fx": {
+    "spellAtk": 1,
+    "spellDc": 1
+   },
+   "w": 3
+  },
+  "bloodwell vial +1": {
+   "fx": {
+    "spellAtk": 1,
+    "spellDc": 1
+   },
+   "w": 0
+  },
+  "moon sickle +1": {
+   "fx": {
+    "atk": 1,
+    "spellAtk": 1,
+    "spellDc": 1
+   },
+   "base": "Sickle"
+  },
+  "wand of the war mage +2": {
+   "fx": {
+    "spellAtk": 2
+   },
+   "w": 1
+  },
+  "rod of the pact keeper +2": {
+   "fx": {
+    "spellAtk": 2,
+    "spellDc": 2
+   },
+   "w": 2
+  },
+  "amulet of the devout +2": {
+   "fx": {
+    "spellAtk": 2,
+    "spellDc": 2
+   },
+   "w": 1
+  },
+  "arcane grimoire +2": {
+   "fx": {
+    "spellAtk": 2,
+    "spellDc": 2
+   },
+   "w": 3
+  },
+  "bloodwell vial +2": {
+   "fx": {
+    "spellAtk": 2,
+    "spellDc": 2
+   },
+   "w": 0
+  },
+  "moon sickle +2": {
+   "fx": {
+    "atk": 2,
+    "spellAtk": 2,
+    "spellDc": 2
+   },
+   "base": "Sickle"
+  },
+  "wand of the war mage +3": {
+   "fx": {
+    "spellAtk": 3
+   },
+   "w": 1
+  },
+  "rod of the pact keeper +3": {
+   "fx": {
+    "spellAtk": 3,
+    "spellDc": 3
+   },
+   "w": 2
+  },
+  "amulet of the devout +3": {
+   "fx": {
+    "spellAtk": 3,
+    "spellDc": 3
+   },
+   "w": 1
+  },
+  "arcane grimoire +3": {
+   "fx": {
+    "spellAtk": 3,
+    "spellDc": 3
+   },
+   "w": 3
+  },
+  "bloodwell vial +3": {
+   "fx": {
+    "spellAtk": 3,
+    "spellDc": 3
+   },
+   "w": 0
+  },
+  "moon sickle +3": {
+   "fx": {
+    "atk": 3,
+    "spellAtk": 3,
+    "spellDc": 3
+   },
+   "base": "Sickle"
+  },
+  "belt of hill giant strength": {
+   "fx": {
+    "abilSet": {
+     "str": 21
+    }
+   },
+   "w": 1
+  },
+  "belt of frost giant strength": {
+   "fx": {
+    "abilSet": {
+     "str": 23
+    }
+   },
+   "w": 1
+  },
+  "belt of stone giant strength": {
+   "fx": {
+    "abilSet": {
+     "str": 23
+    }
+   },
+   "w": 1
+  },
+  "belt of fire giant strength": {
+   "fx": {
+    "abilSet": {
+     "str": 25
+    }
+   },
+   "w": 1
+  },
+  "belt of cloud giant strength": {
+   "fx": {
+    "abilSet": {
+     "str": 27
+    }
+   },
+   "w": 1
+  },
+  "belt of storm giant strength": {
+   "fx": {
+    "abilSet": {
+     "str": 29
+    }
+   },
+   "w": 1
+  },
+  "potion of hill giant strength": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of frost giant strength": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of stone giant strength": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of fire giant strength": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of cloud giant strength": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of storm giant strength": {
+   "cons": true,
+   "w": 0.5
+  },
+  "flame tongue": {
+   "fx": {
+    "atk": 0,
+    "dmgX": "+2d6 Fire"
+   },
+   "base": "weapon",
+   "w": 0
+  },
+  "frost brand": {
+   "fx": {
+    "atk": 0,
+    "dmgX": "+1d6 Cold",
+    "res": [
+     "Fire"
+    ]
+   },
+   "base": "weapon",
+   "w": 0
+  },
+  "sun blade": {
+   "fx": {
+    "atk": 2,
+    "dmgX": "Radiant (+1d8 vs Undead)"
+   },
+   "base": "Longsword",
+   "w": 3
+  },
+  "dragon slayer": {
+   "fx": {
+    "atk": 1,
+    "dmgX": "+3d6 vs Dragons"
+   },
+   "base": "weapon",
+   "w": 0
+  },
+  "giant slayer": {
+   "fx": {
+    "atk": 1,
+    "dmgX": "+2d6 vs Giants"
+   },
+   "base": "weapon",
+   "w": 0
+  },
+  "javelin of lightning": {
+   "fx": {
+    "atk": 0
+   },
+   "base": "Javelin",
+   "w": 2
+  },
+  "mace of disruption": {
+   "fx": {
+    "atk": 0,
+    "dmgX": "+2d6 Radiant vs Fiends/Undead"
+   },
+   "base": "Mace",
+   "w": 4
+  },
+  "vicious weapon": {
+   "fx": {
+    "atk": 0,
+    "dmgX": "+2d6 on a Critical Hit"
+   },
+   "base": "weapon",
+   "w": 0
+  },
+  "dwarven thrower": {
+   "fx": {
+    "atk": 3,
+    "dmgX": "+1d8 (+2d8 vs Giants) when thrown"
+   },
+   "base": "Warhammer",
+   "w": 5
+  },
+  "oathbow": {
+   "fx": {
+    "atk": 0,
+    "dmgX": "+3d6 Piercing against your sworn enemy"
+   },
+   "base": "Longbow",
+   "w": 2
+  },
+  "holy avenger": {
+   "fx": {
+    "atk": 3,
+    "dmgX": "+2d10 Radiant vs Fiends/Undead"
+   },
+   "base": "weapon",
+   "w": 3
+  },
+  "vorpal sword": {
+   "fx": {
+    "atk": 3
+   },
+   "base": "weapon",
+   "w": 3
+  },
+  "defender": {
+   "fx": {
+    "atk": 3
+   },
+   "base": "weapon",
+   "w": 3
+  },
+  "luck blade": {
+   "fx": {
+    "atk": 1,
+    "save": 1
+   },
+   "base": "weapon",
+   "w": 3
+  },
+  "nine lives stealer": {
+   "fx": {
+    "atk": 2
+   },
+   "base": "weapon",
+   "w": 3
+  },
+  "mithral armor": {
+   "fx": {
+    "mithral": true
+   },
+   "base": "armor",
+   "w": 0
+  },
+  "adamantine armor": {
+   "fx": {
+    "note": "Critical Hits against you become normal hits"
+   },
+   "base": "armor",
+   "w": 0
+  },
+  "armor of resistance": {
+   "fx": {
+    "resChoice": true
+   },
+   "base": "armor",
+   "w": 0
+  },
+  "elven chain": {
+   "fx": {
+    "ac": 1,
+    "mithral": true
+   },
+   "base": "Chain Shirt",
+   "w": 20
+  },
+  "glamoured studded leather": {
+   "fx": {
+    "ac": 1
+   },
+   "base": "Studded Leather Armor",
+   "w": 13
+  },
+  "dragon scale mail": {
+   "fx": {
+    "ac": 1,
+    "resChoice": true,
+    "mithral": true
+   },
+   "base": "Scale Mail",
+   "w": 45
+  },
+  "dwarven plate": {
+   "fx": {
+    "ac": 2
+   },
+   "base": "Plate Armor",
+   "w": 65
+  },
+  "demon armor": {
+   "fx": {
+    "ac": 1
+   },
+   "base": "Plate Armor",
+   "w": 65
+  },
+  "sentinel shield": {
+   "fx": {
+    "initAdv": true
+   },
+   "base": "shield",
+   "w": 6
+  },
+  "arrow-catching shield": {
+   "fx": {
+    "note": "+2 AC against ranged attacks"
+   },
+   "base": "shield",
+   "w": 6
+  },
+  "animated shield": {
+   "base": "shield",
+   "w": 6
+  },
+  "spellguard shield": {
+   "fx": {
+    "note": "Advantage on saves against spells"
+   },
+   "base": "shield",
+   "w": 6
+  },
+  "ring of protection": {
+   "fx": {
+    "ac": 1,
+    "save": 1
+   },
+   "w": 0
+  },
+  "cloak of protection": {
+   "fx": {
+    "ac": 1,
+    "save": 1
+   },
+   "w": 1
+  },
+  "bracers of defense": {
+   "fx": {
+    "acNoArmor": 2
+   },
+   "w": 1
+  },
+  "stone of good luck (luckstone)": {
+   "fx": {
+    "save": 1,
+    "check": 1
+   },
+   "w": 0
+  },
+  "amulet of health": {
+   "fx": {
+    "abilSet": {
+     "con": 19
+    }
+   },
+   "w": 1
+  },
+  "gauntlets of ogre power": {
+   "fx": {
+    "abilSet": {
+     "str": 19
+    }
+   },
+   "w": 2
+  },
+  "headband of intellect": {
+   "fx": {
+    "abilSet": {
+     "int": 19
+    }
+   },
+   "w": 1
+  },
+  "ioun stone of strength": {
+   "fx": {
+    "abil": {
+     "str": 2
+    }
+   },
+   "w": 0
+  },
+  "ioun stone of agility": {
+   "fx": {
+    "abil": {
+     "dex": 2
+    }
+   },
+   "w": 0
+  },
+  "ioun stone of fortitude": {
+   "fx": {
+    "abil": {
+     "con": 2
+    }
+   },
+   "w": 0
+  },
+  "ioun stone of intellect": {
+   "fx": {
+    "abil": {
+     "int": 2
+    }
+   },
+   "w": 0
+  },
+  "ioun stone of insight": {
+   "fx": {
+    "abil": {
+     "wis": 2
+    }
+   },
+   "w": 0
+  },
+  "ioun stone of leadership": {
+   "fx": {
+    "abil": {
+     "cha": 2
+    }
+   },
+   "w": 0
+  },
+  "ioun stone of protection": {
+   "fx": {
+    "ac": 1
+   },
+   "w": 0
+  },
+  "manual of bodily health": {
+   "fx": {
+    "abil": {
+     "con": 2
+    },
+    "cap": 30
+   },
+   "w": 5
+  },
+  "manual of gainful exercise": {
+   "fx": {
+    "abil": {
+     "str": 2
+    },
+    "cap": 30
+   },
+   "w": 5
+  },
+  "manual of quickness of action": {
+   "fx": {
+    "abil": {
+     "dex": 2
+    },
+    "cap": 30
+   },
+   "w": 5
+  },
+  "tome of clear thought": {
+   "fx": {
+    "abil": {
+     "int": 2
+    },
+    "cap": 30
+   },
+   "w": 5
+  },
+  "tome of leadership and influence": {
+   "fx": {
+    "abil": {
+     "cha": 2
+    },
+    "cap": 30
+   },
+   "w": 5
+  },
+  "tome of understanding": {
+   "fx": {
+    "abil": {
+     "wis": 2
+    },
+    "cap": 30
+   },
+   "w": 5
+  },
+  "periapt of wound closure": {
+   "fx": {
+    "note": "Stabilize automatically; Hit Dice healing doubled"
+   },
+   "w": 0
+  },
+  "periapt of health": {
+   "fx": {
+    "note": "Immune to diseases"
+   },
+   "w": 0
+  },
+  "periapt of proof against poison": {
+   "fx": {
+    "res": [
+     "Poison"
+    ]
+   },
+   "w": 0
+  },
+  "ring of resistance": {
+   "fx": {
+    "resChoice": true
+   },
+   "w": 0
+  },
+  "mantle of spell resistance": {
+   "fx": {
+    "note": "Advantage on saves against spells"
+   },
+   "w": 1
+  },
+  "ring of regeneration": {
+   "fx": {
+    "note": "Regain 1d6 HP every 10 minutes"
+   },
+   "w": 0
+  },
+  "boots of speed": {
+   "fx": {
+    "note": "Bonus Action: double Speed for 10 minutes"
+   },
+   "w": 1
+  },
+  "boots of striding and springing": {
+   "fx": {
+    "speedMin": 30
+   },
+   "w": 1
+  },
+  "winged boots": {
+   "fx": {
+    "note": "Fly Speed equal to Speed, 4 hours per day"
+   },
+   "w": 1
+  },
+  "boots of elvenkind": {
+   "fx": {
+    "note": "Silent steps, Advantage on Stealth"
+   },
+   "w": 1
+  },
+  "cloak of elvenkind": {
+   "fx": {
+    "note": "Advantage on Stealth; Perception checks to see you have Disadvantage"
+   },
+   "w": 1
+  },
+  "cloak of displacement": {
+   "fx": {
+    "note": "Attacks against you have Disadvantage until you are hit"
+   },
+   "w": 1
+  },
+  "cloak of the manta ray": {
+   "fx": {
+    "note": "Breathe underwater, Swim 60 ft"
+   },
+   "w": 1
+  },
+  "ring of feather falling": {
+   "fx": {
+    "note": "You fall slowly"
+   },
+   "w": 0
+  },
+  "ring of free action": {
+   "fx": {
+    "note": "Difficult terrain and magic can't slow you; immune to Paralyzed/Restrained"
+   },
+   "w": 0
+  },
+  "ring of water walking": {
+   "fx": {
+    "note": "Walk on liquid surfaces"
+   },
+   "w": 0
+  },
+  "ring of evasion": {
+   "ch": 3,
+   "w": 0
+  },
+  "ring of invisibility": {
+   "fx": {
+    "note": "Magic akcia: Invisible"
+   },
+   "w": 0
+  },
+  "ring of spell storing": {
+   "ch": 5,
+   "w": 0
+  },
+  "goggles of night": {
+   "fx": {
+    "note": "Darkvision 60 ft (+60)"
+   },
+   "w": 0
+  },
+  "eyes of the eagle": {
+   "fx": {
+    "note": "Advantage on sight-based Perception"
+   },
+   "w": 0
+  },
+  "gloves of thievery": {
+   "fx": {
+    "note": "+5 to Sleight of Hand and picking locks"
+   },
+   "w": 0
+  },
+  "hat of disguise": {
+   "fx": {
+    "note": "Disguise Self at will"
+   },
+   "w": 0
+  },
+  "helm of telepathy": {
+   "fx": {
+    "note": "Detect Thoughts; Suggestion 1/day"
+   },
+   "w": 3
+  },
+  "circlet of blasting": {
+   "ch": 1,
+   "w": 0
+  },
+  "lantern of revealing": {
+   "fx": {
+    "note": "Reveals invisible creatures and objects"
+   },
+   "w": 2
+  },
+  "immovable rod": {
+   "w": 2
+  },
+  "rope of climbing": {
+   "w": 3
+  },
+  "decanter of endless water": {
+   "w": 2
+  },
+  "alchemy jug": {
+   "w": 12
+  },
+  "driftglobe": {
+   "w": 1
+  },
+  "sending stones": {
+   "w": 0
+  },
+  "pearl of power": {
+   "ch": 1,
+   "w": 0
+  },
+  "instrument of the bards (fochlucan bandore)": {
+   "w": 3
+  },
+  "cap of water breathing": {
+   "fx": {
+    "note": "Breathe underwater"
+   },
+   "w": 0
+  },
+  "gem of brightness": {
+   "ch": 50,
+   "w": 0
+  },
+  "necklace of fireballs": {
+   "ch": 6,
+   "w": 0
+  },
+  "bag of holding": {
+   "fx": {
+    "container": 500
+   },
+   "w": 5
+  },
+  "handy haversack": {
+   "fx": {
+    "container": 200
+   },
+   "w": 5
+  },
+  "portable hole": {
+   "fx": {
+    "container": 9999
+   },
+   "w": 0
+  },
+  "wand of magic missiles": {
+   "ch": 7,
+   "w": 1
+  },
+  "wand of web": {
+   "ch": 7,
+   "w": 1
+  },
+  "wand of fireballs": {
+   "ch": 7,
+   "w": 1
+  },
+  "wand of lightning bolts": {
+   "ch": 7,
+   "w": 1
+  },
+  "staff of healing": {
+   "ch": 10,
+   "w": 4
+  },
+  "staff of fire": {
+   "fx": {
+    "res": [
+     "Fire"
+    ]
+   },
+   "ch": 10,
+   "w": 4
+  },
+  "staff of the woodlands": {
+   "fx": {
+    "spellAtk": 2,
+    "atk": 2
+   },
+   "ch": 6,
+   "base": "Quarterstaff",
+   "w": 4
+  },
+  "staff of power": {
+   "fx": {
+    "ac": 2,
+    "save": 2,
+    "spellAtk": 2,
+    "atk": 2
+   },
+   "ch": 20,
+   "base": "Quarterstaff",
+   "w": 4
+  },
+  "robe of the archmagi": {
+   "fx": {
+    "robe": true,
+    "spellDc": 2,
+    "spellAtk": 2
+   },
+   "w": 4
+  },
+  "potion of healing": {
+   "fx": {
+    "heal": "2d4+2"
+   },
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of greater healing": {
+   "fx": {
+    "heal": "4d4+4"
+   },
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of superior healing": {
+   "fx": {
+    "heal": "8d4+8"
+   },
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of supreme healing": {
+   "fx": {
+    "heal": "10d4+20"
+   },
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of climbing": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of water breathing": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of resistance": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of heroism": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of invisibility": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of flying": {
+   "cons": true,
+   "w": 0.5
+  },
+  "potion of speed": {
+   "cons": true,
+   "w": 0.5
+  },
+  "elixir of health": {
+   "cons": true,
+   "w": 0.5
+  },
+  "oil of slipperiness": {
+   "cons": true,
+   "w": 0.5
+  },
+  "spell scroll (cantrip)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 1)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 2)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 3)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 4)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 5)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 6)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 7)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 8)": {
+   "cons": true,
+   "w": 0
+  },
+  "spell scroll (level 9)": {
+   "cons": true,
+   "w": 0
+  }
+ }
+}

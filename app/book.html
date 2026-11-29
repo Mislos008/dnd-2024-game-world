@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1a1208">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Game World">
+<title>Rulebook · D&amp;D 2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4">
+<style>
+  body{background:#2a2016;}
+  .bk-bar{position:sticky;top:0;z-index:50;background:#1a1208;border-bottom:2px solid var(--gold);color:var(--gold2);padding:.45rem .7rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-family:'Cinzel',serif;}
+  .bk-bar a{color:var(--gold2);text-decoration:none;font-weight:700;font-size:.85rem;white-space:nowrap;}
+  .bk-title{font-weight:700;color:#fff;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bk-tools{display:flex;gap:.35rem;align-items:center;margin-left:auto;flex-wrap:wrap;}
+  .bk-tools[hidden]{display:none;}
+  .bk-bar select,.bk-bar input{font:inherit;font-family:'Crimson Text',Georgia,serif;font-size:16px;background:#261a08;color:#f4ecd8;border:1px solid #6b4f1a;border-radius:5px;padding:.3rem .45rem;width:auto;}
+  .bk-bar #toc{max-width:min(42vw,340px);}
+  .bk-bar #pg{width:4.2em;text-align:center;}
+  .bk-btn{font-family:'Cinzel',serif;font-weight:700;font-size:.85rem;min-width:2.3rem;height:2.3rem;border:1px solid #6b4f1a;background:transparent;color:var(--gold2);border-radius:5px;cursor:pointer;}
+  .bk-btn:hover{background:var(--gold);color:#1a1208;}
+  .bk-of{color:#c9b48a;font-size:.8rem;white-space:nowrap;}
+  #pages{padding:.8rem .5rem 3rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;}
+  .pg{position:relative;background:#f4ecd8;box-shadow:0 6px 24px rgba(0,0,0,.55);border-radius:2px;max-width:none;}
+  .pg canvas{display:block;width:100%;height:100%;}
+  .pg .num{position:absolute;left:50%;transform:translateX(-50%);bottom:-1.25rem;font-family:'Cinzel',serif;font-size:.7rem;color:#c9b48a;}
+  .pg.loading::after{content:'';position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;border:3px solid rgba(122,96,53,.25);border-top-color:var(--gold);animation:spin .9s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .bk-msg{max-width:520px;margin:3rem auto;}
+  @media (max-width:640px){
+    .bk-title{flex-basis:calc(100% - 7rem);}
+    .bk-tools{margin-left:0;width:100%;}
+    .bk-bar #toc{flex:1 1 100%;max-width:none;order:-1;}
+    #pages{padding:.5rem .25rem 3rem;gap:1.4rem;}
+  }
+  #bookSel{max-width:min(40vw,260px);}
+</style></head>
+<body>
+<div class="bk-bar">
+  <a href="/app/">← Game World</a>
+  <span class="bk-title" id="title">📖 Rulebook</span>
+  <select id="bookSel" aria-label="Book" hidden></select>
+  <div class="bk-tools" id="tools" hidden>
+    <select id="toc" aria-label="Chapter"><option value="">Contents…</option></select>
+    <button class="bk-btn" id="prev" title="Previous page (←)">‹</button>
+    <input id="pg" type="number" min="1" inputmode="numeric" aria-label="Page"><span class="bk-of" id="of"></span>
+    <button class="bk-btn" id="next" title="Next page (→)">›</button>
+    <button class="bk-btn" id="zout" title="Zoom out">−</button>
+    <button class="bk-btn" id="zin" title="Zoom in">+</button>
+  </div>
+</div>
+<div id="pages"></div>
+
+<script src="/app/vendor/pdfjs/pdf.min.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const qs = new URLSearchParams(location.search);
+  const pagesEl = $('pages');
+  let pdf = null, ratio = 792 / 612, zoom = 1, cur = 1, bookId = null;
+  const KEY = () => 'book.' + bookId;
+
+  function msg(html){ pagesEl.innerHTML = `<div class="card bk-msg">${html}</div>`; }
+
+  async function init(){
+    let list;
+    try {
+      const r = await fetch('/books', { credentials: 'same-origin' });
+      if(r.status === 401){ location.href = '/login.html?next=' + encodeURIComponent(location.pathname + location.search); return; }
+      list = await r.json();
+    } catch(e){ return msg('Could not load the list of rulebooks.'); }
+    if(!list.length) return msg('<h2>📖 No rulebook</h2><p>There is no rulebook on the server that you can open yet. Paid books are visible only to a campaign DM or an admin.</p><a class="btn" href="/app/">← Back</a>');
+    let saved = null; try { saved = localStorage.getItem('book.last'); } catch(e){}
+    const book = list.find(b => b.id === qs.get('book')) || list.find(b => b.id === saved) || list[0];
+    bookId = book.id;
+    try { localStorage.setItem('book.last', bookId); } catch(e){}
+    if(list.length > 1){
+      const sel = $('bookSel');
+      list.forEach(b => { const o = document.createElement('option'); o.value = b.id; o.textContent = (b.access === 'dm' ? '🔒 ' : '') + b.title; o.selected = b.id === bookId; sel.appendChild(o); });
+      sel.hidden = false;
+      sel.addEventListener('change', () => { location.href = '/app/book.html?book=' + encodeURIComponent(sel.value); });
+    }
+    $('title').textContent = '📖 ' + book.title; document.title = book.title + ' · D&D 2024';
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/app/vendor/pdfjs/pdf.worker.min.js';
+    msg('Loading rulebook…');
+    try {
+      pdf = await pdfjsLib.getDocument({
+        url: `/books/${book.id}.pdf`, withCredentials: true,
+        rangeChunkSize: 256 << 10, disableAutoFetch: true, disableStream: true,   // read only the pages needed
+        isEvalSupported: false
+      }).promise;
+    } catch(e){ return msg(e && e.status === 403 ? '<h2>🔒 DM only</h2><p>Only a DM can view this rulebook.</p>' : 'Could not open the rulebook: ' + (e && e.message)); }
+
+    const p1 = await pdf.getPage(1); const vp = p1.getViewport({ scale: 1 }); ratio = vp.height / vp.width;
+    try { zoom = parseFloat(localStorage.getItem(KEY() + '.zoom')) || 1; } catch(e){}
+    $('of').textContent = '/ ' + pdf.numPages; $('pg').max = pdf.numPages; $('tools').hidden = false;
+    buildPages(); await buildToc();
+    let start = parseInt((location.hash.match(/page=(\d+)/) || [])[1]) || 0;
+    if(!start){ try { start = parseInt(localStorage.getItem(KEY() + '.page')) || 1; } catch(e){ start = 1; } }
+    goTo(start, false);
+  }
+
+  // ── pages: placeholder blocks, only those near the screen are drawn ──
+  const rendered = new Map();
+  function pageWidth(){ return Math.min(window.innerWidth - 12, 900) * zoom; }
+  function buildPages(){
+    pagesEl.innerHTML = '';
+    for(let i = 1; i <= pdf.numPages; i++){
+      const d = document.createElement('div'); d.className = 'pg'; d.dataset.n = i;
+      d.innerHTML = `<span class="num">${i}</span>`; pagesEl.appendChild(d);
+    }
+    sizePages();
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const n = +e.target.dataset.n;
+      if(e.isIntersecting) draw(n); else unload(n);
+    }), { rootMargin: '1500px 0px' });
+    pagesEl.querySelectorAll('.pg').forEach(p => io.observe(p));
+    const track = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) setCur(+e.target.dataset.n); }), { rootMargin: '-45% 0px -45% 0px' });
+    pagesEl.querySelectorAll('.pg').forEach(p => track.observe(p));
+  }
+  function sizePages(){
+    const w = pageWidth();
+    pagesEl.querySelectorAll('.pg').forEach(p => { p.style.width = w + 'px'; p.style.height = (w * ratio) + 'px'; });
+  }
+  async function draw(n){
+    const el = pagesEl.querySelector(`.pg[data-n="${n}"]`); if(!el) return;
+    const w = Math.round(pageWidth());
+    if(rendered.get(n) === w) return;
+    rendered.set(n, w); el.classList.add('loading');
+    try {
+      const page = await pdf.getPage(n);
+      const base = page.getViewport({ scale: 1 });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vp = page.getViewport({ scale: w / base.width * dpr });
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      if(rendered.get(n) !== w) return;           // zoom changed or scrolled away meanwhile
+      const old = el.querySelector('canvas'); if(old) old.remove();
+      el.insertBefore(c, el.firstChild);
+    } catch(e){ rendered.delete(n); }
+    el.classList.remove('loading');
+  }
+  function unload(n){
+    if(!rendered.has(n)) return; rendered.delete(n);
+    const c = pagesEl.querySelector(`.pg[data-n="${n}"] canvas`); if(c){ c.width = c.height = 0; c.remove(); }
+  }
+
+  // ── navigation ──
+  function setCur(n){
+    cur = n; $('pg').value = n;
+    try { localStorage.setItem(KEY() + '.page', n); } catch(e){}
+    history.replaceState(null, '', '#page=' + n);
+  }
+  function goTo(n, smooth){
+    n = Math.max(1, Math.min(pdf.numPages, n | 0));
+    const el = pagesEl.querySelector(`.pg[data-n="${n}"]`); if(!el) return;
+    const bar = document.querySelector('.bk-bar').offsetHeight;
+    window.scrollTo({ top: el.offsetTop - bar - 8, behavior: smooth ? 'smooth' : 'auto' });
+    setCur(n);
+  }
+  async function buildToc(){
+    // table of contents from the server (pre-generated) – pdf.getOutline + getPageIndex would download almost the whole PDF
+    let toc = [];
+    try { toc = (await (await fetch(`/books/${bookId}.toc.json`, { credentials: 'same-origin' })).json()).toc || []; } catch(e){}
+    if(!toc.length){ $('toc').hidden = true; return; }
+    const clean = s => String(s).replace(/[<>&"]/g, '');
+    $('toc').insertAdjacentHTML('beforeend', toc.map(t => `<option value="${t.p}">${' '.repeat(t.l - 1)}${clean(t.t)} · ${t.p}</option>`).join(''));
+  }
+  function setZoom(z){
+    zoom = Math.max(0.5, Math.min(3, Math.round(z * 10) / 10));
+    try { localStorage.setItem(KEY() + '.zoom', zoom); } catch(e){}
+    const keep = cur; rendered.clear(); pagesEl.querySelectorAll('.pg canvas').forEach(c => c.remove());
+    sizePages(); goTo(keep, false);
+    pagesEl.querySelectorAll('.pg').forEach(p => { const r = p.getBoundingClientRect(); if(r.bottom > -1500 && r.top < innerHeight + 1500) draw(+p.dataset.n); });
+  }
+
+  $('toc').addEventListener('change', e => { if(e.target.value) goTo(+e.target.value, false); e.target.value = ''; });
+  $('pg').addEventListener('change', e => goTo(+e.target.value, false));
+  $('prev').addEventListener('click', () => goTo(cur - 1, true));
+  $('next').addEventListener('click', () => goTo(cur + 1, true));
+  $('zin').addEventListener('click', () => setZoom(zoom + 0.2));
+  $('zout').addEventListener('click', () => setZoom(zoom - 0.2));
+  document.addEventListener('keydown', e => {
+    if(!pdf || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); goTo(cur + 1, true); }
+    if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); goTo(cur - 1, true); }
+  });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => pdf && setZoom(zoom), 250); });
+  init();
+})();
+</script>
+</body></html>

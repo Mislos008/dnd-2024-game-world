@@ -1,0 +1,21 @@
+# Optional third-party content packs loaded by `node scripts/seed.js`.
+# One pack per line (file name in seed/packs without .json). Comment a line out with # to disable it,
+# then run `node scripts/seed.js --update`. Credits and licences: seed/SOURCES.md
+#
+# Bestiaries
+tob-2023                # Tome of Beasts 1 (2023 Edition) – Kobold Press, OGL 1.0a
+tob2                    # Tome of Beasts 2 – Kobold Press, OGL 1.0a
+tob3                    # Tome of Beasts 3 – Kobold Press, OGL 1.0a
+ccdx                    # Creature Codex – Kobold Press, OGL 1.0a
+bfrd                    # Black Flag SRD – Kobold Press, CC-BY-4.0
+# Spells
+deepm                   # Deep Magic for 5th Edition – Kobold Press, OGL 1.0a
+deepmx                  # Deep Magic Extended – Kobold Press, OGL 1.0a
+spells-that-dont-suck   # Spells That Don't Suck – Somanyrobots, CC-BY-4.0
+kp                      # Kobold Press Compilation – OGL 1.0a
+wz                      # Warlock Zine – Kobold Press, OGL 1.0a
+# Heroes, items, misc
+toh                     # Tome of Heroes – Kobold Press, OGL 1.0a (species, backgrounds, feats, spells)
+vom                     # Vault of Magic – Kobold Press, OGL 1.0a (magic items)
+tdcs                    # Tal'Dorei Campaign Setting – Green Ronin, OGL 1.0a
+open5e                  # Open5e Originals – OGL 1.0a

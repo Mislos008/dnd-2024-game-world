@@ -1,0 +1,2 @@
+# /etc/cron.d/dnd-backup – daily database backup at 3:30, keeps 14 backups
+30 3 * * * dndapp cd /opt/dnd-app && /usr/bin/node scripts/backup.js /opt/dnd-app/backups 14 >> /opt/dnd-app/backups/backup.log 2>&1

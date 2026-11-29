@@ -1,0 +1,59 @@
+{
+ "source": "example – rename to .json",
+ "version": 1,
+ "items": [
+  {
+   "type": "spell",
+   "key": "spark-bolt",
+   "name": "Spark Bolt",
+   "data": {
+    "id": "spark-bolt",
+    "name": "Spark Bolt",
+    "level": 1,
+    "school": "Evocation",
+    "time": "Action",
+    "range": "60 ft",
+    "components": "V, S",
+    "duration": "Instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+     "Sorcerer",
+     "Wizard"
+    ],
+    "desc": "Homebrew: a bolt of sparks strikes one creature. It makes a Dexterity saving throw, taking 2d8 Lightning damage on a failed save.",
+    "upcast": "+1d8 for each spell slot level above 1.",
+    "dice": {
+     "d": "2d8",
+     "t": "Lightning",
+     "up": "1d8",
+     "save": "dex"
+    }
+   }
+  },
+  {
+   "type": "creature",
+   "key": "cave-sprite",
+   "name": "Cave Sprite",
+   "data": {
+    "name": "Cave Sprite",
+    "type": "Small Fey",
+    "cr": "1/4",
+    "ac": 13,
+    "hp": "9 (2d6+2)",
+    "speed": "30 ft",
+    "stats": [
+     8,
+     15,
+     12,
+     10,
+     11,
+     9
+    ],
+    "senses": "Darkvision 60 ft",
+    "actions": "Dagger +4, 1d4+2 P",
+    "text": "***Vanish (1/Day).*** As a Bonus Action, the sprite has the Invisible condition until the end of its turn."
+   }
+  }
+ ]
+}

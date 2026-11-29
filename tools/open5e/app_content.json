@@ -1,0 +1,904 @@
+{
+ "items": [
+  {
+   "type": "trinket",
+   "key": "trinket-1",
+   "name": "Trinket 1",
+   "data": {
+    "roll": 1,
+    "text": "A brass key that grows faintly warm in the dark"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-2",
+   "name": "Trinket 2",
+   "data": {
+    "roll": 2,
+    "text": "A tooth of an unknown creature strung on a red cord"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-3",
+   "name": "Trinket 3",
+   "data": {
+    "roll": 3,
+    "text": "An empty vial that smells of a thunderstorm"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-4",
+   "name": "Trinket 4",
+   "data": {
+    "roll": 4,
+    "text": "A map of a city nobody has heard of"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-5",
+   "name": "Trinket 5",
+   "data": {
+    "roll": 5,
+    "text": "A die with two sixes and no one"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-6",
+   "name": "Trinket 6",
+   "data": {
+    "roll": 6,
+    "text": "A pebble with a perfectly round hole"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-7",
+   "name": "Trinket 7",
+   "data": {
+    "roll": 7,
+    "text": "A bell without a clapper that sometimes rings anyway"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-8",
+   "name": "Trinket 8",
+   "data": {
+    "roll": 8,
+    "text": "A feather that falls upward"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-9",
+   "name": "Trinket 9",
+   "data": {
+    "roll": 9,
+    "text": "A pocket watch that runs exactly one hour slow"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-10",
+   "name": "Trinket 10",
+   "data": {
+    "roll": 10,
+    "text": "A letter addressed to you, written in your own handwriting"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-11",
+   "name": "Trinket 11",
+   "data": {
+    "roll": 11,
+    "text": "A wooden figurine of a headless knight"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-12",
+   "name": "Trinket 12",
+   "data": {
+    "roll": 12,
+    "text": "A button from the uniform of an army that never existed"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-13",
+   "name": "Trinket 13",
+   "data": {
+    "roll": 13,
+    "text": "A shard of glass through which the sky is always blue"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-14",
+   "name": "Trinket 14",
+   "data": {
+    "roll": 14,
+    "text": "A folded paper dragon that can't be unfolded"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-15",
+   "name": "Trinket 15",
+   "data": {
+    "roll": 15,
+    "text": "A candle that burns with a violet flame"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-16",
+   "name": "Trinket 16",
+   "data": {
+    "roll": 16,
+    "text": "A ring made for a finger no human has"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-17",
+   "name": "Trinket 17",
+   "data": {
+    "roll": 17,
+    "text": "A dried flower that never quite wilts"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-18",
+   "name": "Trinket 18",
+   "data": {
+    "roll": 18,
+    "text": "A small mirror whose reflection lags a moment behind"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-19",
+   "name": "Trinket 19",
+   "data": {
+    "roll": 19,
+    "text": "A leather pouch holding a single unknown coin"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-20",
+   "name": "Trinket 20",
+   "data": {
+    "roll": 20,
+    "text": "A clay whistle shaped like an owl"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-21",
+   "name": "Trinket 21",
+   "data": {
+    "roll": 21,
+    "text": "A bone needle carved with a rune"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-22",
+   "name": "Trinket 22",
+   "data": {
+    "roll": 22,
+    "text": "A silver thimble engraved with a wave"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-23",
+   "name": "Trinket 23",
+   "data": {
+    "roll": 23,
+    "text": "A bag of seeds that never sprout"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-24",
+   "name": "Trinket 24",
+   "data": {
+    "roll": 24,
+    "text": "A length of rope tied in a knot nobody can undo"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-25",
+   "name": "Trinket 25",
+   "data": {
+    "roll": 25,
+    "text": "An old ticket to a theatre performance"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-26",
+   "name": "Trinket 26",
+   "data": {
+    "roll": 26,
+    "text": "A locket with a portrait of a stranger"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-27",
+   "name": "Trinket 27",
+   "data": {
+    "roll": 27,
+    "text": "A matchbox full of desert sand"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-28",
+   "name": "Trinket 28",
+   "data": {
+    "roll": 28,
+    "text": "A comb made of fish bone"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-29",
+   "name": "Trinket 29",
+   "data": {
+    "roll": 29,
+    "text": "A broken compass that always points south"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-30",
+   "name": "Trinket 30",
+   "data": {
+    "roll": 30,
+    "text": "A crystal that hums when it rains"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-31",
+   "name": "Trinket 31",
+   "data": {
+    "roll": 31,
+    "text": "A scrap of silk embroidered with a coat of arms"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-32",
+   "name": "Trinket 32",
+   "data": {
+    "roll": 32,
+    "text": "An iron nail that is always cold"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-33",
+   "name": "Trinket 33",
+   "data": {
+    "roll": 33,
+    "text": "A cat figurine carved from amber"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-34",
+   "name": "Trinket 34",
+   "data": {
+    "roll": 34,
+    "text": "A stick of sealing wax with no seal"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-35",
+   "name": "Trinket 35",
+   "data": {
+    "roll": 35,
+    "text": "A child's drawing of a dragon"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-36",
+   "name": "Trinket 36",
+   "data": {
+    "roll": 36,
+    "text": "A stone amulet with an eye"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-37",
+   "name": "Trinket 37",
+   "data": {
+    "roll": 37,
+    "text": "A copper coin pierced by an arrow"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-38",
+   "name": "Trinket 38",
+   "data": {
+    "roll": 38,
+    "text": "A ship in a bottle that rocks even without waves"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-39",
+   "name": "Trinket 39",
+   "data": {
+    "roll": 39,
+    "text": "A piece of chalk that only writes on wood"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-40",
+   "name": "Trinket 40",
+   "data": {
+    "roll": 40,
+    "text": "A single glove embroidered with a name"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-41",
+   "name": "Trinket 41",
+   "data": {
+    "roll": 41,
+    "text": "A napkin with a recipe for an unknown soup"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-42",
+   "name": "Trinket 42",
+   "data": {
+    "roll": 42,
+    "text": "A walnut-sized piece of a meteorite"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-43",
+   "name": "Trinket 43",
+   "data": {
+    "roll": 43,
+    "text": "A necklace of acorns"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-44",
+   "name": "Trinket 44",
+   "data": {
+    "roll": 44,
+    "text": "A bone die that always rolls a 4"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-45",
+   "name": "Trinket 45",
+   "data": {
+    "roll": 45,
+    "text": "A sealed letter that can't be opened"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-46",
+   "name": "Trinket 46",
+   "data": {
+    "roll": 46,
+    "text": "A clockwork bird with a winding key"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-47",
+   "name": "Trinket 47",
+   "data": {
+    "roll": 47,
+    "text": "A fish scale as big as a palm"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-48",
+   "name": "Trinket 48",
+   "data": {
+    "roll": 48,
+    "text": "A small painting of a lake at dawn"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-49",
+   "name": "Trinket 49",
+   "data": {
+    "roll": 49,
+    "text": "A silk ribbon that ties itself"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-50",
+   "name": "Trinket 50",
+   "data": {
+    "roll": 50,
+    "text": "A seashell in which you can hear whispering"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-51",
+   "name": "Trinket 51",
+   "data": {
+    "roll": 51,
+    "text": "A pebble that floats on water"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-52",
+   "name": "Trinket 52",
+   "data": {
+    "roll": 52,
+    "text": "The old key of a music box"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-53",
+   "name": "Trinket 53",
+   "data": {
+    "roll": 53,
+    "text": "A leather bookmark full of moth holes"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-54",
+   "name": "Trinket 54",
+   "data": {
+    "roll": 54,
+    "text": "A wooden spoon carved with a face"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-55",
+   "name": "Trinket 55",
+   "data": {
+    "roll": 55,
+    "text": "A broken dagger blade bearing an inscription"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-56",
+   "name": "Trinket 56",
+   "data": {
+    "roll": 56,
+    "text": "A thimble full of red dust"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-57",
+   "name": "Trinket 57",
+   "data": {
+    "roll": 57,
+    "text": "A spectacles case with no spectacles"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-58",
+   "name": "Trinket 58",
+   "data": {
+    "roll": 58,
+    "text": "A holy icon of an unknown saint"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-59",
+   "name": "Trinket 59",
+   "data": {
+    "roll": 59,
+    "text": "A piece of bread that never goes stale"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-60",
+   "name": "Trinket 60",
+   "data": {
+    "roll": 60,
+    "text": "A paper mask with a smile"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-61",
+   "name": "Trinket 61",
+   "data": {
+    "roll": 61,
+    "text": "A bird skull with a gem set inside"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-62",
+   "name": "Trinket 62",
+   "data": {
+    "roll": 62,
+    "text": "A snuffbox full of buttons"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-63",
+   "name": "Trinket 63",
+   "data": {
+    "roll": 63,
+    "text": "A lock of hair tied with golden thread"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-64",
+   "name": "Trinket 64",
+   "data": {
+    "roll": 64,
+    "text": "A one-legged tin soldier"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-65",
+   "name": "Trinket 65",
+   "data": {
+    "roll": 65,
+    "text": "A fragment of a star chart"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-66",
+   "name": "Trinket 66",
+   "data": {
+    "roll": 66,
+    "text": "A mug from which tea never goes cold"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-67",
+   "name": "Trinket 67",
+   "data": {
+    "roll": 67,
+    "text": "A wooden die with letters instead of numbers"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-68",
+   "name": "Trinket 68",
+   "data": {
+    "roll": 68,
+    "text": "A gold tooth"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-69",
+   "name": "Trinket 69",
+   "data": {
+    "roll": 69,
+    "text": "A seashell with a pearl that can't be removed"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-70",
+   "name": "Trinket 70",
+   "data": {
+    "roll": 70,
+    "text": "A thick book with blank pages"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-71",
+   "name": "Trinket 71",
+   "data": {
+    "roll": 71,
+    "text": "A lead sling bullet engraved with a name"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-72",
+   "name": "Trinket 72",
+   "data": {
+    "roll": 72,
+    "text": "A small metal animal mask"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-73",
+   "name": "Trinket 73",
+   "data": {
+    "roll": 73,
+    "text": "An empty picture frame"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-74",
+   "name": "Trinket 74",
+   "data": {
+    "roll": 74,
+    "text": "A bloodstained handkerchief that can't be washed clean"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-75",
+   "name": "Trinket 75",
+   "data": {
+    "roll": 75,
+    "text": "A vial with a single seed floating in water"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-76",
+   "name": "Trinket 76",
+   "data": {
+    "roll": 76,
+    "text": "A chunk of marble from an unknown statue"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-77",
+   "name": "Trinket 77",
+   "data": {
+    "roll": 77,
+    "text": "A straw doll with button eyes"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-78",
+   "name": "Trinket 78",
+   "data": {
+    "roll": 78,
+    "text": "A tiny bell with the voice of a cuckoo"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-79",
+   "name": "Trinket 79",
+   "data": {
+    "roll": 79,
+    "text": "A firestarter that only lights candles"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-80",
+   "name": "Trinket 80",
+   "data": {
+    "roll": 80,
+    "text": "A quill that writes by itself while its owner sleeps"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-81",
+   "name": "Trinket 81",
+   "data": {
+    "roll": 81,
+    "text": "A chain with three empty clasps"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-82",
+   "name": "Trinket 82",
+   "data": {
+    "roll": 82,
+    "text": "A heart-shaped pebble"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-83",
+   "name": "Trinket 83",
+   "data": {
+    "roll": 83,
+    "text": "A wooden flute with a single hole"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-84",
+   "name": "Trinket 84",
+   "data": {
+    "roll": 84,
+    "text": "A lump of soft stone that smells of the sea"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-85",
+   "name": "Trinket 85",
+   "data": {
+    "roll": 85,
+    "text": "A card bearing the date of your next birthday"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-86",
+   "name": "Trinket 86",
+   "data": {
+    "roll": 86,
+    "text": "An empty arrow case"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-87",
+   "name": "Trinket 87",
+   "data": {
+    "roll": 87,
+    "text": "A ball of yarn that never runs out"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-88",
+   "name": "Trinket 88",
+   "data": {
+    "roll": 88,
+    "text": "A stone dragon egg (probably)"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-89",
+   "name": "Trinket 89",
+   "data": {
+    "roll": 89,
+    "text": "A broken crown made of wire"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-90",
+   "name": "Trinket 90",
+   "data": {
+    "roll": 90,
+    "text": "A key ring with seven different keys"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-91",
+   "name": "Trinket 91",
+   "data": {
+    "roll": 91,
+    "text": "A coin made of two halves from different kingdoms"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-92",
+   "name": "Trinket 92",
+   "data": {
+    "roll": 92,
+    "text": "A stick that always lands upright"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-93",
+   "name": "Trinket 93",
+   "data": {
+    "roll": 93,
+    "text": "A leather bracelet studded with stars"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-94",
+   "name": "Trinket 94",
+   "data": {
+    "roll": 94,
+    "text": "A tooth from a goldfish"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-95",
+   "name": "Trinket 95",
+   "data": {
+    "roll": 95,
+    "text": "A glass marble with mist swirling inside"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-96",
+   "name": "Trinket 96",
+   "data": {
+    "roll": 96,
+    "text": "A charm against nightmares (it doesn't work)"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-97",
+   "name": "Trinket 97",
+   "data": {
+    "roll": 97,
+    "text": "A small prayer book in a foreign language"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-98",
+   "name": "Trinket 98",
+   "data": {
+    "roll": 98,
+    "text": "A drop of amber with an ant inside"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-99",
+   "name": "Trinket 99",
+   "data": {
+    "roll": 99,
+    "text": "A treasure map with an X on your birthplace"
+   }
+  },
+  {
+   "type": "trinket",
+   "key": "trinket-100",
+   "name": "Trinket 100",
+   "data": {
+    "roll": 100,
+    "text": "A ring that turns slightly whenever someone lies"
+   }
+  }
+ ]
+}

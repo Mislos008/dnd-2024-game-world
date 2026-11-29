@@ -1,0 +1,357 @@
+[
+ {
+  "type": "subclass",
+  "name": "Path of the Berserker",
+  "file": "subclass_path_of_the_berserker.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "College of Lore",
+  "file": "subclass_college_of_lore.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Life Domain",
+  "file": "subclass_life_domain.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Circle of the Land",
+  "file": "subclass_circle_of_the_land.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Champion",
+  "file": "subclass_champion.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Warrior of the Open Hand",
+  "file": "subclass_warrior_of_the_open_hand.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Oath of Devotion",
+  "file": "subclass_oath_of_devotion.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Hunter",
+  "file": "subclass_hunter.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Thief",
+  "file": "subclass_thief.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Draconic Sorcery",
+  "file": "subclass_draconic_sorcery.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Fiend Patron",
+  "file": "subclass_fiend_patron.webp"
+ },
+ {
+  "type": "subclass",
+  "name": "Evoker",
+  "file": "subclass_evoker.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Chromatic Orb",
+  "file": "spell_chromatic_orb.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Cone of Cold",
+  "file": "spell_cone_of_cold.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Control Weather",
+  "file": "spell_control_weather.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Daylight",
+  "file": "spell_daylight.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Dispel Evil and Good",
+  "file": "spell_dispel_evil_and_good.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Divine Smite",
+  "file": "spell_divine_smite.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Druidcraft",
+  "file": "spell_druidcraft.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Entangle",
+  "file": "spell_entangle.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Fireball",
+  "file": "spell_fireball.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Gate",
+  "file": "spell_gate.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Guardian of Faith",
+  "file": "spell_guardian_of_faith.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Heroes' Feast",
+  "file": "spell_heroes_feast.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Lesser Restoration",
+  "file": "spell_lesser_restoration.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Mage Armor",
+  "file": "spell_mage_armor.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Magic Missile",
+  "file": "spell_mage_armor.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Phantom Steed",
+  "file": "spell_phantom_steed.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Raise Dead",
+  "file": "spell_raise_dead.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Scrying",
+  "file": "spell_scrying.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Shapechange",
+  "file": "spell_shapechange.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Spiritual Weapon",
+  "file": "spell_spiritual_weapon.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Summon Dragon",
+  "file": "spell_summon_dragon.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Transport via Plants",
+  "file": "spell_transport_via_plants.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Tree Stride",
+  "file": "spell_transport_via_plants.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Vicious Mockery",
+  "file": "spell_vicious_mockery.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Vitriolic Sphere",
+  "file": "spell_vitriolic_sphere.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Water Breathing",
+  "file": "spell_water_breathing.webp"
+ },
+ {
+  "type": "spell",
+  "name": "Water Walk",
+  "file": "spell_water_breathing.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Bat",
+  "file": "creature_bat.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Cat",
+  "file": "creature_cat.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Frog",
+  "file": "creature_frog.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Giant Spider",
+  "file": "creature_giant_spider.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Imp",
+  "file": "creature_imp.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Mastiff",
+  "file": "creature_mastiff.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Pseudodragon",
+  "file": "creature_pseudodragon.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Quasit",
+  "file": "creature_quasit.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Sphinx of Wonder",
+  "file": "creature_sphinx_of_wonder.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Sprite",
+  "file": "creature_sprite.webp"
+ },
+ {
+  "type": "creature",
+  "name": "Wolf",
+  "file": "creature_wolf.webp"
+ },
+ {
+  "type": "class",
+  "name": "Barbarian",
+  "file": "class_barbarian.webp"
+ },
+ {
+  "type": "class",
+  "name": "Bard",
+  "file": "class_bard.webp"
+ },
+ {
+  "type": "class",
+  "name": "Cleric",
+  "file": "class_cleric.webp"
+ },
+ {
+  "type": "class",
+  "name": "Druid",
+  "file": "class_druid.webp"
+ },
+ {
+  "type": "class",
+  "name": "Fighter",
+  "file": "class_fighter.webp"
+ },
+ {
+  "type": "class",
+  "name": "Monk",
+  "file": "class_monk.webp"
+ },
+ {
+  "type": "class",
+  "name": "Paladin",
+  "file": "class_paladin.webp"
+ },
+ {
+  "type": "class",
+  "name": "Ranger",
+  "file": "class_ranger.webp"
+ },
+ {
+  "type": "class",
+  "name": "Rogue",
+  "file": "class_rogue.webp"
+ },
+ {
+  "type": "class",
+  "name": "Sorcerer",
+  "file": "class_sorcerer.webp"
+ },
+ {
+  "type": "class",
+  "name": "Warlock",
+  "file": "class_warlock.webp"
+ },
+ {
+  "type": "class",
+  "name": "Wizard",
+  "file": "class_wizard.webp"
+ },
+ {
+  "type": "species",
+  "name": "Dwarf",
+  "file": "species_dwarf.webp"
+ },
+ {
+  "type": "species",
+  "name": "Elf",
+  "file": "species_elf.webp"
+ },
+ {
+  "type": "species",
+  "name": "Gnome",
+  "file": "species_gnome.webp"
+ },
+ {
+  "type": "species",
+  "name": "Goliath",
+  "file": "species_goliath.webp"
+ },
+ {
+  "type": "species",
+  "name": "Halfling",
+  "file": "species_halfling.webp"
+ },
+ {
+  "type": "species",
+  "name": "Human",
+  "file": "species_human.webp"
+ },
+ {
+  "type": "species",
+  "name": "Orc",
+  "file": "species_orc.webp"
+ },
+ {
+  "type": "species",
+  "name": "Tiefling",
+  "file": "species_tiefling.webp"
+ },
+ {
+  "type": "species",
+  "name": "Dragonborn",
+  "file": "species_dragonborn.webp"
+ }
+]

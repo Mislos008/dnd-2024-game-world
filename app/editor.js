@@ -1,3 +1,6 @@
+// short label of the source book shown on base entries (full name in the tooltip)
+const SRC_SHORT = { 'System Reference Document 5.2': 'SRD', '5e Core Concepts': 'SRD', 'Black Flag SRD': 'Black Flag', 'Tome of Beasts 1 (2023 Edition)': 'ToB 1', 'Tome of Beasts 2': 'ToB 2', 'Tome of Beasts 3': 'ToB 3', 'Creature Codex': 'C. Codex', 'Deep Magic for 5th Edition': 'Deep Magic', 'Deep Magic Extended': 'Deep Magic X', 'Tome of Heroes': 'ToH', 'Vault of Magic': 'VoM', "Spells That Don't Suck": 'STDS', 'Kobold Press Compilation': 'Kobold', 'Warlock Zine': 'Warlock', "Tal'dorei Campaign Setting": "Tal'Dorei", 'Open5e Originals': 'Open5e', 'D&D 2024 app (original content)': 'app' };
+function srcLabel(i){ const s = i.data && i.data.src; return s ? (SRC_SHORT[s] || (s.length > 14 ? s.slice(0, 13) + '…' : s)) : 'base'; }
 // ════════════════════════════════════════════════════════════════
 // CONTENT EDITOR – forms for each type, JSON for advanced edits, images
 // ════════════════════════════════════════════════════════════════
@@ -260,7 +263,7 @@ async function init(){
   if(CID){ const c = await API.get(`/api/campaigns/${CID}`); canCamp = c.myRole === 'dm' || c.myRole === 'admin'; $('scopeName').textContent = '· campaign ' + c.name; }
   else { $('scopeName').textContent = '· base content (all campaigns)'; $('scope').value = 'base'; $('scope').disabled = true; }
   $('help').textContent = CID
-    ? 'New entries and edits apply only to this campaign. To change a base (SRD) entry, use “Edit in campaign” – this creates a copy that replaces it in the campaign.'
+    ? 'New entries and edits apply only to this campaign. To change a base entry, use “Edit in campaign” – this creates a copy that replaces it in the campaign.'
     : 'Base content applies to all campaigns. Only an admin can change it.';
   $('type').innerHTML = TYPES.map(t => `<option value="${t.type}">${esc(t.label)} (${t.baseCount})</option>`).join('');
   $('type').value = 'creature';
@@ -278,7 +281,7 @@ async function load(){
   $('count').textContent = `${vis.length} entries`;
   $('list').innerHTML = vis.map(i => `<div class="item ${CUR && CUR.id === i.id ? 'sel' : ''}" onclick="edit(${i.id})">
     <span class="row" style="gap:.4rem;flex-wrap:nowrap;min-width:0;">${i.data.img ? `<img src="${esc(i.data.img)}" alt="">` : ''}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(i.name)}${i.hidden ? ' <span class="muted">(hidden)</span>' : ''}</span></span>
-    <span class="src ${i.source}">${i.source === 'base' ? 'SRD' : i.source === 'override' ? 'edited' : 'homebrew'}</span></div>`).join('') || '<p class="muted" style="padding:.6rem;">Nothing found.</p>';
+    <span class="src ${i.source}" title="${esc((i.data && i.data.src) || '')}">${i.source === 'base' ? esc(srcLabel(i)) : i.source === 'override' ? 'edited' : 'homebrew'}</span></div>`).join('') || '<p class="muted" style="padding:.6rem;">Nothing found.</p>';
 }
 function writable(){ const isBase = CUR && !CUR.campaignId; return CUR ? (isBase ? canBase && !CID : canCamp || canBase) : (CID ? canCamp : canBase); }
 function edit(id){
@@ -295,8 +298,8 @@ function renderDetail(keepEditors){
   const nameVal = nameNow !== null && keepEditors ? nameNow : (CUR ? CUR.name : (DATA.name || DATA.n || ''));
   const typeLabel = (TYPES.find(t => t.type === type) || {}).label || type;
   $('detail').innerHTML = `
-    <h2>${CUR ? esc(CUR.name) : 'New entry'} <span class="muted" style="font-size:.8rem;">${esc(typeLabel)}${CUR ? ' · ' + (CUR.source === 'base' ? 'SRD' : CUR.source === 'override' ? 'edited for campaign' : 'homebrew') : ''}</span></h2>
-    ${ro && isBase && CID && canCamp ? '<p class="muted">This is a base (SRD) entry. To change it for your campaign, click “Edit in campaign”.</p>' : ''}
+    <h2>${CUR ? esc(CUR.name) : 'New entry'} <span class="muted" style="font-size:.8rem;">${esc(typeLabel)}${CUR ? ' · ' + (CUR.source === 'base' ? esc((CUR.data && CUR.data.src) || 'base') : CUR.source === 'override' ? 'edited for campaign' : 'homebrew') : ''}</span></h2>
+    ${ro && isBase && CID && canCamp ? '<p class="muted">This is a base entry. To change it for your campaign, click “Edit in campaign”.</p>' : ''}
     <label>Name</label><input id="name" value="${esc(nameVal)}" maxlength="120" ${ro ? 'disabled' : ''}>
     <div class="tabs">${FORMS[type] ? `<button class="btn small ${TAB === 'form' ? 'on' : ''}" type="button" onclick="switchTab('form')">Form</button>` : ''}<button class="btn small ${TAB === 'json' ? 'on' : ''}" type="button" onclick="switchTab('json')">JSON (advanced)</button></div>
     ${TAB === 'form' && FORMS[type] ? `<div class="fgrid" id="formBox">${FORMS[type].map(f => fieldHtml(f, DATA, ro)).join('')}</div>`

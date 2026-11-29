@@ -7040,6 +7040,28 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') { const lb = 
 // images come from the database only after content loads (bridge.js) – draw them once available
 (function waitArt(n){ if(window.CONTENT_IMG){ renderOriginArt(); renderPreparedArt(); } if(n > 0) setTimeout(() => waitArt(n - 1), 700); })(12);
 
+
+// ── Keep the scroll position when live updates re-render (DM table overlay, player encounter card) ──
+// Re-rendering replaces large blocks of HTML; for a moment the content gets shorter and the browser
+// clamps the scroll position to the top. Remember it before every render and put it back afterwards.
+(function(){
+  function keepScroll(name, getEl){
+    const orig = window[name]; if(typeof orig !== 'function' || orig._keepScroll) return;
+    const wrapped = function(...args){
+      const el = getEl(); const top = el ? el.scrollTop : 0;
+      try { return orig.apply(this, args); }
+      finally {
+        const el2 = getEl();
+        if(el2 && top && el2.scrollTop !== top){ el2.scrollTop = top; requestAnimationFrame(() => { if(Math.abs(el2.scrollTop - top) > 2) el2.scrollTop = top; }); }
+      }
+    };
+    wrapped._keepScroll = true; window[name] = wrapped;
+  }
+  const overlay = () => document.getElementById('dm-party-overlay');
+  const page = () => document.scrollingElement || document.documentElement;
+  ['renderDMOverlay', 'renderEncounterDM', 'renderEncounterDMFull'].forEach(n => keepScroll(n, overlay));
+  ['renderPlayerEncounterCard'].forEach(n => keepScroll(n, page));
+})();
 </script>
 <script src="/api.js?v=2"></script>
 <script src="/app/bridge.js?v=2"></script>

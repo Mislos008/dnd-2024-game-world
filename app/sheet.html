@@ -7041,26 +7041,46 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') { const lb = 
 (function waitArt(n){ if(window.CONTENT_IMG){ renderOriginArt(); renderPreparedArt(); } if(n > 0) setTimeout(() => waitArt(n - 1), 700); })(12);
 
 
-// ── Keep the scroll position when live updates re-render (DM table overlay, player encounter card) ──
-// Re-rendering replaces large blocks of HTML; for a moment the content gets shorter and the browser
-// clamps the scroll position to the top. Remember it before every render and put it back afterwards.
+// ── Live updates vs. the user: keep scroll position and don't interrupt typing ──
+// Re-rendering replaces large blocks of HTML. (1) For a moment the content gets shorter and the browser
+// clamps the scroll position – remember it and put it back. (2) The field you are typing in would be
+// replaced – background re-renders (network messages, timers) wait until you leave the field;
+// re-renders caused by your own click / key press run immediately.
 (function(){
-  function keepScroll(name, getEl){
-    const orig = window[name]; if(typeof orig !== 'function' || orig._keepScroll) return;
+  const USER_EVENTS = /^(click|dblclick|keydown|keyup|keypress|change|input|submit|pointerup|mouseup|touchend)$/;
+  const isUserAction = () => { const e = window.event; return !!(e && USER_EVENTS.test(e.type)); };
+  const typingIn = el => { const a = document.activeElement;
+    return !!(el && a && el.contains(a) && (a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || (a.tagName === 'INPUT' && !/^(button|submit|checkbox|radio|range|color|file|reset|image)$/i.test(a.type)))); };
+  const pending = new Map();   // function name -> latest arguments
+  function flush(){
+    if(!pending.size) return;
+    const jobs = [...pending]; pending.clear();
+    jobs.forEach(([name, args]) => { try { window[name].apply(window, args); } catch(e){ console.error(e); } });
+  }
+  document.addEventListener('focusout', () => setTimeout(() => {
+    for(const name of pending.keys()){ const el = FOCUSEL[name] && FOCUSEL[name](); if(typingIn(el)) return; }
+    flush();
+  }, 0), true);
+  const FOCUSEL = {};
+  function guard(name, getEl, getFocusEl){
+    const orig = window[name]; if(typeof orig !== 'function' || orig._guarded) return;
+    FOCUSEL[name] = getFocusEl || getEl;
     const wrapped = function(...args){
-      const el = getEl(); const top = el ? el.scrollTop : 0;
+      const el = getEl();
+      if(typingIn(FOCUSEL[name]()) && !isUserAction()){ pending.set(name, args); return; }
+      const top = el ? el.scrollTop : 0;
       try { return orig.apply(this, args); }
       finally {
         const el2 = getEl();
         if(el2 && top && el2.scrollTop !== top){ el2.scrollTop = top; requestAnimationFrame(() => { if(Math.abs(el2.scrollTop - top) > 2) el2.scrollTop = top; }); }
       }
     };
-    wrapped._keepScroll = true; window[name] = wrapped;
+    wrapped._guarded = true; window[name] = wrapped;
   }
   const overlay = () => document.getElementById('dm-party-overlay');
   const page = () => document.scrollingElement || document.documentElement;
-  ['renderDMOverlay', 'renderEncounterDM', 'renderEncounterDMFull'].forEach(n => keepScroll(n, overlay));
-  ['renderPlayerEncounterCard'].forEach(n => keepScroll(n, page));
+  ['renderDMOverlay', 'renderEncounterDM', 'renderEncounterDMFull'].forEach(n => guard(n, overlay));
+  ['renderPlayerEncounterCard'].forEach(n => guard(n, page, () => document.getElementById('encounterCard')));
 })();
 </script>
 <script src="/api.js?v=2"></script>

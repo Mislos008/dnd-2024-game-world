@@ -5,7 +5,7 @@
 # Bestiaries
 tob-2023                # Tome of Beasts 1 (2023 Edition) – Kobold Press, OGL 1.0a
 tob2                    # Tome of Beasts 2 – Kobold Press, OGL 1.0a
-tob3                    # Tome of Beasts 3 – Kobold Press, OGL 1.0a
+# tob3                  # Tome of Beasts 3 – Kobold Press, OGL 1.0a – OFF: the Open5e data is missing the creatures' main actions (attacks)
 ccdx                    # Creature Codex – Kobold Press, OGL 1.0a
 bfrd                    # Black Flag SRD – Kobold Press, CC-BY-4.0
 # Spells

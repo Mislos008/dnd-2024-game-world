@@ -18,7 +18,7 @@ Made by **Mislos**
 <table>
   <tr>
     <td width="70%" valign="top"><img src="docs/screenshots/sheet.jpg" alt="Character sheet"><br><sub>Character sheet</sub><br><br>
-      <img src="docs/screenshots/content-editor.jpg" alt="Content editor"><br><sub>Content editor – 5 050 open items with icons</sub><br><br>
+      <img src="docs/screenshots/content-editor.jpg" alt="Content editor"><br><sub>Content editor – 4 600+ open items with icons</sub><br><br>
       <img src="docs/screenshots/lobby.jpg" alt="Lobby"><br><sub>Lobby with campaigns and administration</sub></td>
     <td width="30%" valign="top"><img src="docs/screenshots/mobile.jpg" alt="Character sheet on a phone"><br><sub>On a phone (installable PWA)</sub></td>
   </tr>
@@ -41,8 +41,8 @@ Browser ──HTTPS──▶ nginx ──▶ Node.js (Express) on 127.0.0.1:3000
 * **Campaigns** – roles (DM / player), invites, shared party inventory, DM journal, campaign export/import.
 * **Live DM table** – WebSocket sync: party overview, initiative tracker, encounters with monsters from the
   bestiary (attacks and saves rolled automatically), damage with resistances, loot drops to players.
-* **Content** – 1 344 core items from SRD 5.2.1 plus optional open packs: **5 050 items** in total
-  (1 265 spells, 2 239 creatures, 1 074 magic items, species, backgrounds, feats…). Admins edit content for
+* **Content** – 1 344 core items from SRD 5.2.1 plus optional open packs: **4 653 items** in total
+  (1 265 spells, 1 842 creatures, 1 074 magic items, species, backgrounds, feats…). Admins edit content for
   everyone, DMs add homebrew for their campaign.
 * **Rulebook viewer** – the official SRD 5.2.1 PDF with chapters is included; you can add your own PDFs.
 * **PWA** – installable on phones, mobile layout.
@@ -180,7 +180,7 @@ sudo systemctl start dnd-app
 * **Packs** (`seed/packs/*.json`, optional): Tome of Beasts 1–3, Creature Codex, Black Flag SRD, Deep Magic,
   Deep Magic Extended, Spells That Don't Suck, Tome of Heroes, Vault of Magic, Tal'Dorei Campaign Setting,
   Warlock Archives, Kobold Press Compilation, Open5e Originals.
-  All are enabled by default; comment a line out in `seed/packs/enabled.txt` and run
+  All are enabled by default except Tome of Beasts 3 (the Open5e data lacks its creatures' attacks); comment a line out in `seed/packs/enabled.txt` and run
   `node scripts/seed.js --update` to remove a pack's items from new loads. A pack never replaces core items –
   duplicates get the pack name appended (e.g. "Goblin (tob-2023)").
 

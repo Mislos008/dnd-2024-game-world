@@ -97,6 +97,15 @@ def attack_str(a, name, desc=''):
         et = (a.get('extra_damage_type') or {}).get('name', '')
         s += f" + {a['extra_damage_die_count']}{a['extra_damage_die_type'].lower()} {et}"
     return s
+ATK_TXT = re.compile(r'Attack(?: Roll)?:\s*\+(\d+)(?:\s*to hit)?.{0,160}?(?:Hit:\s*)?(?:\d+\s*\((\d+d\d+)\s*(?:([+\u2212-])\s*(\d+))?\)|(\d+))\s+(\w+)\s+damage', re.I | re.S)
+def attack_from_text(name, desc):
+    """'Melee Attack Roll: +4, reach 5 ft. 5 (1d6 + 2) Slashing damage' / '…+8 to hit, 10 ft., one target, 18 (3d8+5) slashing damage' / '… 1 Piercing damage'"""
+    m = ATK_TXT.search(desc or '')
+    if not m: return None
+    bonus, dice, sign, add, flat, typ = m.groups()
+    dmg = dice + (f"{'-' if sign in ('-', '\u2212') else '+'}{add}" if add else '') if dice else flat
+    t = typ.lower()
+    return f"{name} +{bonus}, {dmg} " + (DT[t] if t in DT else CAP(t))
 def speed_str(c):
     sp = c.get('speed') or {}
     parts = [f"{sp.get('walk', 0)} ft"]
@@ -125,7 +134,7 @@ for c in load('creatures'):
             if m: acts.insert(0, f"Multiattack: {NUMW[m.group(1)]}×")
             continue
         strs = [attack_str(x, a['name'], a.get('desc')) for x in a.get('attacks') or []]
-        strs = [s for s in strs if s]
+        strs = [s for s in strs if s] or [s for s in [attack_from_text(a['name'], a.get('desc'))] if s]
         acts.extend(strs[:1] or [a['name']])
     for typ, title in (('ACTION', 'Actions'), ('BONUS_ACTION', 'Bonus Actions'), ('REACTION', 'Reactions'), ('LEGENDARY_ACTION', 'Legendary Actions')):
         if by_type.get(typ):

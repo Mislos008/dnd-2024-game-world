@@ -5320,7 +5320,7 @@ function encPublicState(){
     order: order.filter(o => !(o.kind === 'enemy' && o.hidden)).map(o => ({ name: o.name, kind: o.kind, down: !!o.down, current: o === cur })),
     enemies: e.enemies.filter(x => !x.hidden).map(x => {
       const st = hpStatus(x.hp, x.maxHp);
-      return { name: x.name, status: st.label, color: st.color, key: st.key, pct: Math.round(100 * x.hp / Math.max(1, x.maxHp)),
+      return { name: x.name, status: st.label, color: st.color, key: st.key, pct: e.showExact ? Math.round(100 * x.hp / Math.max(1, x.maxHp)) : null,   // players only get the status unless the DM shows exact HP
         hp: e.showExact ? x.hp : null, maxHp: e.showExact ? x.maxHp : null, ac: e.showAc ? x.ac : null, conditions: x.conditions };
     }),
     ts: Date.now()
@@ -5465,7 +5465,7 @@ function renderPlayerEncounterCard(){
       <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${d.order.map(o => `<span style="padding:2px 7px;border-radius:10px;font-size:11px;${o.current ? 'background:#b33;color:white;font-weight:700;' : `background:#2a1f10;color:${o.kind === 'player' ? '#8fd3ff' : '#ffb3a0'};`}${o.down ? 'text-decoration:line-through;opacity:.5;' : ''}">${o.name}</span>`).join('')}</div>
       ${d.enemies.map(x => `<div class="encEnemy" style="border:1px solid #3a2a10;border-radius:6px;padding:6px 8px;margin-bottom:6px;${x.key === 'down' ? 'opacity:.55;' : ''}">
         <div style="display:flex;justify-content:space-between;"><strong style="font-family:'Cinzel',serif;">${x.name}</strong>${x.ac !== null ? `<span style="font-size:11px;color:#bbb;">AC ${x.ac}</span>` : ''}</div>
-        <div style="height:7px;background:#333;border-radius:4px;overflow:hidden;margin:4px 0;"><div style="height:100%;width:${d.showExact ? x.pct : ({ healthy: 100, hurt: 75, bloodied: 45, critical: 18, down: 0 })[x.key] || 0}%;background:${x.color};"></div></div>
+        ${d.showExact && x.pct !== null ? `<div style="height:7px;background:#333;border-radius:4px;overflow:hidden;margin:4px 0;"><div style="height:100%;width:${x.pct}%;background:${x.color};"></div></div>` : ''}
         <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:${x.color};font-weight:700;">${x.status}</span>${x.hp !== null ? `<span>${x.hp}/${x.maxHp} HP</span>` : ''}</div>
         ${x.conditions.length ? `<div style="font-size:11px;color:var(--gold2);margin-top:2px;">${x.conditions.join(', ')}</div>` : ''}
       </div>`).join('') || '<div style="color:#888;">No visible enemies.</div>'}

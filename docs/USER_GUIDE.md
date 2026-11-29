@@ -182,7 +182,9 @@ Below: **🎲 Player rolls** – what the players rolled, live.
 
 * **▶ Start combat**, then **Next turn ▶ / ◀ Back** move through the turn order, **■ End** finishes combat.
 * **🎲 Reroll initiative**, **🗑 Clear** (removes all enemies).
-* *players see exact HP / players see AC* – what players see about enemies on their encounter card.
+* *players see exact HP / players see AC* – what players see about enemies on their encounter card. By default
+  players only see each enemy's **status** (*Unhurt, Hurt, Bloodied, Badly wounded, Defeated*) – no health bar,
+  no numbers; ticking *players see exact HP* adds the health bar and the HP numbers.
 * **Manage** – remove defeated or selected enemies, manage encounter images.
 * **Area damage** – select enemies (click their cards), enter damage or a save (**save DEX DC 13**, type),
   then **Full / ½** or **🎲 Roll saves** – resistances are applied per enemy.

@@ -26,6 +26,10 @@
     document.getElementById('sbHistory').onclick = showVersions;
     // local slots are replaced by the server – hide them
     const slot = document.getElementById('saveSlot'); if(slot){ slot.style.display = 'none'; const info = document.getElementById('slotInfo'); if(info) info.style.display = 'none'; }
+    // legacy buttons of the standalone sheet (browser save slots, old export/import) – the server saves automatically
+    document.querySelectorAll('button[onclick="saveChar()"], button[onclick="loadChar()"], button[onclick="exportChar()"]').forEach(b => b.style.display = 'none');
+    const oldImp = document.querySelector('input[onchange^="importChar"]'); const oldLbl = oldImp && oldImp.closest('label'); if(oldLbl) oldLbl.style.display = 'none';
+    const slotLbl = slot && slot.previousElementSibling; if(slotLbl && /save slot/i.test(slotLbl.textContent)) slotLbl.style.display = 'none';
     if(DM_MODE){
       document.body.style.background = '#110c06';
       const sh = document.querySelector('.sheet'); if(sh) sh.style.display = 'none';

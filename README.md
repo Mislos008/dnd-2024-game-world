@@ -11,7 +11,7 @@ openly licensed sources – the **System Reference Document 5.2.1** (CC-BY-4.0) 
 > **Unofficial fan project** – not affiliated with, endorsed or sponsored by Wizards of the Coast.
 > Compatible with fifth edition (5E 2024).
 
-Made by **Mislos**
+Made by **Mislos** · 📘 **[User guide](docs/USER_GUIDE.md)**
 
 ![DM table with an encounter](docs/screenshots/dm-table.jpg)
 
@@ -72,7 +72,7 @@ Browser ──HTTPS──▶ nginx ──▶ Node.js (Express) on 127.0.0.1:3000
 | `tools/open5e/` | scripts that rebuild the content from the Open5e API |
 | `scripts/` | seeding, admin account, invites, backups, image import, content export |
 | `deploy/` | systemd service, nginx config, backup cron |
-| `docs/` | [architecture](docs/ARCHITECTURE.md), [content format](docs/CONTENT.md) |
+| `docs/` | [user guide](docs/USER_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [content format](docs/CONTENT.md) |
 
 ---
 
@@ -214,6 +214,8 @@ database and survive `seed.js --update`.
 ---
 
 ## 5. First steps
+
+The full **[user guide](docs/USER_GUIDE.md)** explains every screen with pictures. In short:
 
 1. The **admin** logs in and creates a **campaign** in the lobby (with themselves or another user as DM).
 2. The **DM** opens **👥 Players & invites** → **New invite** and sends the code or link to the players.

@@ -13,6 +13,17 @@ openly licensed sources – the **System Reference Document 5.2.1** (CC-BY-4.0) 
 
 Made by **Mislos**
 
+![DM table with an encounter](docs/screenshots/dm-table.jpg)
+
+<table>
+  <tr>
+    <td width="70%" valign="top"><img src="docs/screenshots/sheet.jpg" alt="Character sheet"><br><sub>Character sheet</sub><br><br>
+      <img src="docs/screenshots/content-editor.jpg" alt="Content editor"><br><sub>Content editor – 5 050 open items with icons</sub><br><br>
+      <img src="docs/screenshots/lobby.jpg" alt="Lobby"><br><sub>Lobby with campaigns and administration</sub></td>
+    <td width="30%" valign="top"><img src="docs/screenshots/mobile.jpg" alt="Character sheet on a phone"><br><sub>On a phone (installable PWA)</sub></td>
+  </tr>
+</table>
+
 ```
 Browser ──HTTPS──▶ nginx ──▶ Node.js (Express) on 127.0.0.1:3000 ──▶ SQLite (data/dnd.db)
                   (TLS, limits)  (auth, permissions, API, WebSocket)     (single file)

@@ -75,4 +75,4 @@ code.big{font-size:1.2rem;letter-spacing:.1em;background:#fff;padding:.2rem .5re
   #newChar select{width:100% !important;}
 }
 /* default content icons (game-icons.net) */
-img[src^="/content-icons/"]{object-fit:contain!important;object-position:center!important;padding:16px;box-sizing:border-box;background:radial-gradient(circle at 50% 45%,#3a2810 0%,#1a1208 70%)!important;}
+img[src^="/content-icons/"]{object-fit:contain!important;object-position:center!important;background:radial-gradient(circle at 50% 45%,#3a2810 0%,#1a1208 70%)!important;}

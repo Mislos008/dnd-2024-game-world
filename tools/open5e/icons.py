@@ -18,5 +18,6 @@ for n in names:
     svg = re.sub(r'<path d="M0 0h512v512H0z"/>', '', svg)            # drop background square if present
     svg = re.sub(r'fill="#(000|000000|fff|ffffff)"', f'fill="{GOLD}"', svg)
     if 'fill=' not in svg: svg = svg.replace('<path ', f'<path fill="{GOLD}" ')
+    svg = svg.replace('viewBox="0 0 512 512"', 'viewBox="-80 -80 672 672"')   # built-in margin – looks right at any size
     (OUT / (n.replace('/', '--') + '.svg')).write_text(svg)
 print(f'{len(names)} icons -> {OUT.relative_to(ROOT)}')
